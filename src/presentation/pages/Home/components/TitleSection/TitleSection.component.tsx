@@ -2,11 +2,11 @@ import {
   MdOutlineAlignHorizontalLeft,
   MdOutlineAlignHorizontalRight,
 } from 'react-icons/md';
-import * as S from './styles';
+import * as S from './TitleSection.styles';
 import dimensions from '@/styles/dimensions';
 import colors from '@/styles/colors';
 
-const TitleSection = () => {
+export const TitleSection = () => {
   return (
     <S.Root>
       <MdOutlineAlignHorizontalRight
@@ -21,5 +21,3 @@ const TitleSection = () => {
     </S.Root>
   );
 };
-
-export default TitleSection;

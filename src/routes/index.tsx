@@ -1,16 +1,17 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
-import Home from '@/pages/Home';
-import Projects from '@/pages/Projects';
+import Home from '@/presentation/pages/Home/Home';
+import About from '@/presentation/pages/About/About';
+import { DefaultLayout } from '@/presentation/layouts';
 
 const Routers = () => {
   return (
-    <BrowserRouter>
-      <Routes>
+    <Routes>
+      <Route element={<DefaultLayout />}>
         <Route path="/" element={<Home />} />
-        <Route path="/projects" element={<Projects />} />
-      </Routes>
-    </BrowserRouter>
+        <Route path="/about" element={<About />} />
+      </Route>
+    </Routes>
   );
 };
 

@@ -1,5 +1,4 @@
 import styled, { keyframes } from 'styled-components';
-import { BsLinkedin } from 'react-icons/bs';
 
 import colors from '@/styles/colors';
 import dimensions from '@/styles/dimensions';
@@ -9,8 +8,33 @@ export const HomeContainer = styled.div`
   display: flex;
   gap: 32px;
   height: 100vh;
-  justify-content: space-between;
+  width: 100%;
   padding: 16px;
+  justify-content: space-between;
+`;
+
+export const ContentWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  height: 100%;
+  flex: 1; /* Ocupa 50% do espaço disponível */
+  max-width: 50%; /* Garante que não ultrapasse a metade */
+`;
+
+export const TextContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+export const SceneWrapper = styled.div`
+  display: flex;
+  justify-content: flex-end; /* Alinha o canvas à direita */
+  align-items: center;
+  flex: 1; /* Ocupa os outros 50% */
+  height: 100%;
+  max-width: 50%;
 `;
 
 export const ProfileImg = styled.img`
@@ -34,17 +58,15 @@ const digital = keyframes`
   }
 `;
 const typing = keyframes`
-  from {
-    width: 0;
-  }
-  to {
-    width: 355px;
-  }
+  0%   { width: 0; }
+  50%  { width: 355px; }
+  55%  { width: fit-content; }
+  100% { width: fit-content; }
 `;
 export const TextProfessional = styled.h2`
   animation:
     ${digital} 0.5s steps(40) infinite normal,
-    ${typing} 4s steps(40) normal;
+    ${typing} 9s steps(40) infinite normal;
   border-right: ${dimensions.px.size2} solid ${colors.yellow}aa;
   color: ${colors.yellow};
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
@@ -57,14 +79,14 @@ export const TextProfessional = styled.h2`
     2px 2px 1em ${colors.yellow},
     2px 2px 0.5em ${colors.yellow};
   white-space: nowrap;
-  width: 355px;
+  width: fit-content;
 `;
 
 export const LinkIconContainer = styled.div`
   align-items: center;
   display: flex;
   gap: 24px;
-  margin-top: 16px;
+  margin-top: 32px;
 `;
 
 export const LinkIcon = styled.a`
@@ -84,5 +106,3 @@ export const LinkIcon = styled.a`
     color: ${colors.yellow};
   }
 `;
-
-export const LinkedinIcon = styled(BsLinkedin)``;
