@@ -10,14 +10,20 @@ export function DefaultLayout() {
   return (
     <S.LayoutContainer>
       <S.Header>
-        <S.LogoImg alt="Logo" src={logo} />
-        <S.Menu>
-          <S.MenuItem>{home.initial.toUpperCase()}</S.MenuItem>
-          <S.MenuItem>{home.project.toUpperCase()}</S.MenuItem>
-          <S.MenuItem>{home.contact.toUpperCase()}</S.MenuItem>
-        </S.Menu>
+        <S.MenuItem href="/">
+          <S.LogoImg alt="Logo" src={logo} />
+        </S.MenuItem>
+
+        <S.HeaderRight>
+          <S.Menu>
+            <S.MenuItem href="/">{home.initial.toUpperCase()}</S.MenuItem>
+            <S.MenuItem href="/about">{home.project.toUpperCase()}</S.MenuItem>
+            <S.MenuItem>{home.contact.toUpperCase()}</S.MenuItem>
+          </S.Menu>
+
+          <LanguageSwitcher />
+        </S.HeaderRight>
       </S.Header>
-      <LanguageSwitcher />
 
       <S.ContentWrapper>
         <Outlet />

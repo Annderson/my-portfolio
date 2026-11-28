@@ -4,37 +4,72 @@ import colors from '@/styles/colors';
 import dimensions from '@/styles/dimensions';
 
 export const HomeContainer = styled.div`
-  align-items: center;
+  align-items: stretch;
+  box-sizing: border-box;
   display: flex;
   gap: 32px;
-  height: 100vh;
-  width: 100%;
-  padding: 16px;
   justify-content: space-between;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 16px;
+  width: 100%;
+
+  @media (max-width: 1024px) {
+    gap: 24px;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+    padding: 24px 16px;
+  }
 `;
 
 export const ContentWrapper = styled.div`
   display: flex;
+  flex: 1;
   flex-direction: column;
   justify-content: space-evenly;
-  height: 100%;
-  flex: 1; /* Ocupa 50% do espaço disponível */
-  max-width: 50%; /* Garante que não ultrapasse a metade */
+  max-width: 50%;
+
+  @media (max-width: 768px) {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    justify-content: center;
+    gap: 32px;
+    text-align: center;
+    align-items: center;
+  }
 `;
 
 export const TextContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 16px;
+
+  @media (max-width: 768px) {
+    align-items: center;
+  }
 `;
 
 export const SceneWrapper = styled.div`
-  display: flex;
-  justify-content: flex-end; /* Alinha o canvas à direita */
   align-items: center;
-  flex: 1; /* Ocupa os outros 50% */
-  height: 100%;
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
   max-width: 50%;
+  height: auto;
+  align-self: stretch;
+
+  @media (max-width: 768px) {
+    justify-content: center;
+    max-width: 100%;
+    width: 100%;
+    height: 500px;
+    flex: none;
+  }
 `;
 
 export const ProfileImg = styled.img`
@@ -42,11 +77,33 @@ export const ProfileImg = styled.img`
   filter: drop-shadow(0px 0px 10px ${colors.yellow});
   height: 400px;
   width: 300px;
+  object-fit: cover;
+  max-width: 100%;
+
+  @media (max-width: 768px) {
+    height: 280px;
+    width: 220px;
+  }
+
+  @media (max-width: 480px) {
+    height: 220px;
+    width: 180px;
+  }
 `;
 
 export const TextName = styled.h1`
   font-family: 'Merienda-ExtraBold';
   font-size: ${dimensions.px.size42};
+  word-break: break-word;
+  line-height: 1.2;
+
+  @media (max-width: 768px) {
+    font-size: 32px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 26px;
+  }
 `;
 
 const digital = keyframes`
@@ -57,16 +114,16 @@ const digital = keyframes`
     border-right-color: transparent;
   }
 `;
+
 const typing = keyframes`
-  0%   { width: 0; }
-  50%  { width: 355px; }
-  55%  { width: fit-content; }
-  100% { width: fit-content; }
+  from { max-width: 0; }
+  to   { max-width: 100%; }
 `;
+
 export const TextProfessional = styled.h2`
   animation:
     ${digital} 0.5s steps(40) infinite normal,
-    ${typing} 9s steps(40) infinite normal;
+    ${typing} 4s steps(40) 1 forwards;
   border-right: ${dimensions.px.size2} solid ${colors.yellow}aa;
   color: ${colors.yellow};
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
@@ -79,7 +136,18 @@ export const TextProfessional = styled.h2`
     2px 2px 1em ${colors.yellow},
     2px 2px 0.5em ${colors.yellow};
   white-space: nowrap;
-  width: fit-content;
+  display: inline-block;
+  max-width: 100%;
+
+  @media (max-width: 768px) {
+    font-size: 22px;
+  }
+
+  @media (max-width: 480px) {
+    white-space: normal;
+    animation: ${digital} 0.5s steps(40) infinite normal;
+    border-right: none;
+  }
 `;
 
 export const LinkIconContainer = styled.div`
@@ -87,14 +155,21 @@ export const LinkIconContainer = styled.div`
   display: flex;
   gap: 24px;
   margin-top: 32px;
+
+  @media (max-width: 768px) {
+    justify-content: center;
+    margin-top: 16px;
+    gap: 16px;
+  }
 `;
 
 export const LinkIcon = styled.a`
-  cursor: pointer;
-  border-radius: ${dimensions.px.size8};
   background-color: ${colors.purple2f};
+  border-radius: ${dimensions.px.size8};
+  cursor: pointer;
   display: flex;
   padding: ${dimensions.px.size8};
+  transition: background-color 0.2s;
 
   svg {
     color: ${colors.purpleC8};
@@ -104,5 +179,12 @@ export const LinkIcon = styled.a`
 
   :hover {
     color: ${colors.yellow};
+  }
+
+  @media (max-width: 768px) {
+    svg {
+      height: 28px;
+      width: 28px;
+    }
   }
 `;

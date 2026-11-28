@@ -4,23 +4,28 @@ import styled from 'styled-components';
 
 export const LayoutContainer = styled.div`
   position: relative;
-  width: 100vw;
+  width: 100%;
   min-height: 100vh;
   background-color: ${({ theme }) => theme.colors.background ?? '#0a0a1a'};
   color: ${({ theme }) => theme.colors.text ?? '#ffffff'};
-  overflow: hidden;
+  overflow-x: hidden;
 `;
 
 export const ContentWrapper = styled.div`
   width: 100%;
-  height: 100%;
+  min-height: calc(100vh - ${dimensions.px.size80});
+  padding-top: ${dimensions.px.size80};
+
+  @media (max-width: 768px) {
+    padding-top: 64px;
+  }
 `;
 
-
-export const Header = styled.div`
+export const Header = styled.header`
   align-items: center;
   background-color: #00000099;
-  box-shadow: 0px 0px 4px 2px ${colors.purple};
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 4px 2px ${colors.purple};
   display: flex;
   height: ${dimensions.px.size80};
   justify-content: space-between;
@@ -28,8 +33,13 @@ export const Header = styled.div`
   position: fixed;
   top: 0;
   left: 0;
-  width: ${dimensions.per.fullSize};
+  width: 100%;
   z-index: 2;
+
+  @media (max-width: 768px) {
+    height: 64px;
+    padding: 0 16px;
+  }
 `;
 
 export const LogoImg = styled.img`
@@ -38,16 +48,47 @@ export const LogoImg = styled.img`
   cursor: pointer;
   height: 45px;
   width: 50px;
+  flex-shrink: 0;
 
   &:hover {
     box-shadow: 0 0 16px 1px ${colors.red};
   }
+
+  @media (max-width: 768px) {
+    height: 36px;
+    width: 40px;
+    box-shadow: 0 0 18px 2px ${colors.purple};
+  }
 `;
 
-export const Menu = styled.div`
+export const HeaderRight = styled.div`
   display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+
+  @media (max-width: 1024px) {
+    gap: 16px;
+  }
+
+  @media (max-width: 768px) {
+    gap: 12px;
+  }
+`;
+
+export const Menu = styled.nav`
+  display: flex;
+  align-items: center;
   gap: ${dimensions.px.size32};
-  margin-right:  100px;
+  min-width: 0;
+
+  @media (max-width: 1024px) {
+    gap: ${dimensions.px.size24};
+  }
+
+  @media (max-width: 768px) {
+    gap: 16px;
+  }
 `;
 
 export const MenuItem = styled.a`
@@ -55,8 +96,18 @@ export const MenuItem = styled.a`
   color: ${colors.white};
   font-family: 'LXGWWenKaiTC-Bold';
   font-size: ${dimensions.px.size22};
+  white-space: nowrap;
+  text-decoration: none;
 
   &:hover {
     text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 14px;
   }
 `;
