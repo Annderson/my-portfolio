@@ -1,6 +1,6 @@
 import colors from '@/styles/colors';
 import dimensions from '@/styles/dimensions';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 export const LayoutContainer = styled.div`
   position: relative;
@@ -21,6 +21,17 @@ export const ContentWrapper = styled.div`
   }
 `;
 
+const slideDown = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
 export const Header = styled.header`
   align-items: center;
   background-color: #00000099;
@@ -36,9 +47,23 @@ export const Header = styled.header`
   width: 100%;
   z-index: 2;
 
+   /* Estado inicial: fora da tela */
+  opacity: 0;
+  transform: translateY(-100%);
+
+  /* Animação de entrada */
+  animation: ${slideDown} 1.5s ease-out forwards;
+
   @media (max-width: 768px) {
     height: 64px;
     padding: 0 16px;
+  }
+
+  /* Acessibilidade: respeita prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 1;
+    transform: translateY(0);
   }
 `;
 
@@ -65,7 +90,6 @@ export const HeaderRight = styled.div`
   display: flex;
   align-items: center;
   gap: 24px;
-  min-width: 0;
 
   @media (max-width: 1024px) {
     gap: 16px;
@@ -80,7 +104,8 @@ export const Menu = styled.nav`
   display: flex;
   align-items: center;
   gap: ${dimensions.px.size32};
-  min-width: 0;
+  width: 100%;
+  justify-content: center;
 
   @media (max-width: 1024px) {
     gap: ${dimensions.px.size24};
@@ -104,6 +129,7 @@ export const MenuItem = styled.a`
     text-decoration: underline;
     text-underline-offset: 4px;
     text-decoration-color: ${colors.purple};
+    color: ${colors.purple};
   }
 
   @media (max-width: 768px) {

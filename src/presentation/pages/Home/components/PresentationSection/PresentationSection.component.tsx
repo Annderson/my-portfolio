@@ -17,7 +17,9 @@ export const PresentationSection = ({ profile }: PresentationSectionProps) => {
       <S.ContentWrapper>
         <S.TextContainer>
           <S.TextName>{profile.name}</S.TextName>
-          <S.TextProfessional>{profile.role}</S.TextProfessional>
+          <S.TextProfessional key={profile.role} $chars={profile.role.length}>
+            {profile.role}
+          </S.TextProfessional>
         </S.TextContainer>
 
         <S.LinkIconContainer>

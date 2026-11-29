@@ -107,23 +107,26 @@ export const TextName = styled.h1`
 `;
 
 const digital = keyframes`
-  to {
-    border-right-color: ${colors.yellow}aa;
-  }
-  from {
-    border-right-color: transparent;
-  }
+  to   { border-right-color: ${colors.yellow}aa; }
+  from { border-right-color: transparent; }
 `;
 
 const typing = keyframes`
-  from { max-width: 0; }
-  to   { max-width: 100%; }
+  0% { width: 0; }
+  50% { width: calc(var(--chars) * 1ch); }
+  100% { width: calc(var(--chars) * 1ch); }
 `;
 
-export const TextProfessional = styled.h2`
+export const TextProfessional = styled.h2<{ $chars: number }>`
+  --chars: ${({ $chars }) => $chars};
+  --typing-duration: ${({ $chars }) => `${$chars * 0.08}s`};
+  --pause: 5s;
+  --total: calc(var(--typing-duration) + var(--pause));
+
   animation:
-    ${digital} 0.5s steps(40) infinite normal,
-    ${typing} 4s steps(40) 1 forwards;
+    ${digital} 0.75s steps(1) infinite normal,
+    ${typing} var(--total) steps(${({ $chars }) => $chars}) infinite normal;
+
   border-right: ${dimensions.px.size2} solid ${colors.yellow}aa;
   color: ${colors.yellow};
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
@@ -137,6 +140,7 @@ export const TextProfessional = styled.h2`
     2px 2px 0.5em ${colors.yellow};
   white-space: nowrap;
   display: inline-block;
+  width: 0;
   max-width: 100%;
 
   @media (max-width: 768px) {
@@ -145,7 +149,14 @@ export const TextProfessional = styled.h2`
 
   @media (max-width: 480px) {
     white-space: normal;
-    animation: ${digital} 0.5s steps(40) infinite normal;
+    animation: ${digital} 0.75s steps(1) infinite normal;
+    border-right: none;
+    width: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    width: auto;
     border-right: none;
   }
 `;

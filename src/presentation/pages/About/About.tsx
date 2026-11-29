@@ -8,8 +8,13 @@ const About = () => {
     <S.Root>
       <TitleAbout text={localesAbout.title} />
       <S.DescriptionContainer>
-        {localesAbout.bio.map((text) => (
-          <S.Description>{text}</S.Description>
+        {localesAbout.bio.map((text, index) => (
+          <S.Description
+            $index={index}
+            $direction={index % 2 === 0 ? 'right' : 'left'}
+          >
+            {text}
+          </S.Description>
         ))}
       </S.DescriptionContainer>
     </S.Root>

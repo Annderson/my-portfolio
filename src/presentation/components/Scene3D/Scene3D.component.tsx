@@ -4,7 +4,7 @@ import { Stars } from '@react-three/drei';
 
 import profileImg from '@/assets/img/profile2.png';
 
-import { AvatarGrid3D } from './AvatarGrid3D';
+import { Scene3DAvatarGrid } from './Scene3DAvatarGrid';
 import { CanvasWrapper } from './Scene3D.styles';
 
 export function Scene3D() {
@@ -20,7 +20,7 @@ export function Scene3D() {
 
         <Suspense fallback={null}>
           <group position={[0, 0, 0]} scale={1.2}>
-            <AvatarGrid3D imageUrl={profileImg} />
+            <Scene3DAvatarGrid imageUrl={profileImg} />
           </group>
         </Suspense>
       </Canvas>

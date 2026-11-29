@@ -20,9 +20,8 @@ export function DefaultLayout() {
             <S.MenuItem href="/about">{home.about.toUpperCase()}</S.MenuItem>
             <S.MenuItem>{home.contact.toUpperCase()}</S.MenuItem>
           </S.Menu>
-
-          <LanguageSwitcher />
         </S.HeaderRight>
+        <LanguageSwitcher />
       </S.Header>
 
       <S.ContentWrapper>
