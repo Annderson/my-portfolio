@@ -20,10 +20,15 @@ export const DescriptionContainer = styled.div`
 
   @media (max-width: 968px) {
     width: 80%;
+    padding: 0 48px;
   }
 
   @media (max-width: 768px) {
     width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    padding: 0 24px;
   }
 `;
 
@@ -75,6 +80,7 @@ export const Description = styled.h3<{
   @media (max-width: 480px) {
     white-space: normal;
     border-right: none;
+    max-width: 100%;
   }
 
   /* Acessibilidade: respeita "prefers-reduced-motion" */
