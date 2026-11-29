@@ -11,7 +11,7 @@ export interface Home {
 
 export interface About {
   title: string;
-  bio: string;
+  bio: string[];
 }
 
 export interface Common {

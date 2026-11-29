@@ -46,9 +46,9 @@ export const LogoImg = styled.img`
   box-shadow: 0 0 36px 4px ${colors.purple};
   border-radius: 62px;
   cursor: pointer;
-  height: 45px;
-  width: 50px;
-  flex-shrink: 0;
+  height: 40px;
+  width: 45px;
+  margin-top: 4px;
 
   &:hover {
     box-shadow: 0 0 16px 1px ${colors.red};
@@ -94,13 +94,16 @@ export const Menu = styled.nav`
 export const MenuItem = styled.a`
   cursor: pointer;
   color: ${colors.white};
-  font-family: 'LXGWWenKaiTC-Bold';
-  font-size: ${dimensions.px.size22};
+  font-family: 'Merienda-Bold';
+  font-size: ${dimensions.px.size18};
+  font-weight: bold;
   white-space: nowrap;
   text-decoration: none;
 
   &:hover {
     text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: ${colors.purple};
   }
 
   @media (max-width: 768px) {

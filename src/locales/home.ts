@@ -4,4 +4,5 @@ export default {
   initial: 'Início',
   name: 'Anderson Lima',
   project: 'Projetos',
+  about: 'Sobre'
 };

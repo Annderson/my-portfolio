@@ -17,7 +17,7 @@ export function DefaultLayout() {
         <S.HeaderRight>
           <S.Menu>
             <S.MenuItem href="/">{home.initial.toUpperCase()}</S.MenuItem>
-            <S.MenuItem href="/about">{home.project.toUpperCase()}</S.MenuItem>
+            <S.MenuItem href="/about">{home.about.toUpperCase()}</S.MenuItem>
             <S.MenuItem>{home.contact.toUpperCase()}</S.MenuItem>
           </S.Menu>
 
