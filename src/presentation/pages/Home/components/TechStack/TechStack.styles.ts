@@ -22,6 +22,7 @@ export const Section = styled.section`
   height: 100vh;
   justify-content: center;
   padding: 0px 24px;
+  padding-top: 80px;
   width: 100%;
 `
 
