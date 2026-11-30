@@ -1,12 +1,8 @@
-export interface ContactsHome {
-  github: string;
-  linkedin: string;
-  email: string;
-}
+import type { Stack } from "./Profile";
 
 export interface Home {
   role: string;
-  contacts: ContactsHome;
+  stack: Stack;
 }
 
 export interface About {

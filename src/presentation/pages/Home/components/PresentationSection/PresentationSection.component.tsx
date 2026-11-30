@@ -24,7 +24,7 @@ export const PresentationSection = ({ profile }: PresentationSectionProps) => {
 
         <S.LinkIconContainer>
           {profile.contacts.map((contact) => (
-            <S.LinkIcon href={contact.url} target="_blank">
+            <S.LinkIcon key={contact.id} href={contact.url} target="_blank">
               {IconComponentMap[contact.id]}
             </S.LinkIcon>
           ))}

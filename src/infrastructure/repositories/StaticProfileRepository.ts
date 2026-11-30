@@ -15,20 +15,21 @@ export class StaticProfileRepository implements ProfileRepository {
       contacts: [
         {
           id: 'github',
-          label: translation.home.contacts.github,
+          label: 'GitHub',
           url: 'https://github.com/Annderson',
         },
         {
           id: 'linkedin',
-          label: translation.home.contacts.linkedin,
+          label: 'LinkedIn',
           url: 'https://www.linkedin.com/in/anderson-r-lima',
         },
         {
           id: 'email',
-          label: translation.home.contacts.email,
+          label: 'E-mail',
           url: 'mailto:anderson.rl.tr@gmail.com',
         },
       ],
+      stack: translation.home.stack,
     };
   }
 }

@@ -70,7 +70,6 @@ export const Description = styled.h3<{
   animation: ${({ $direction }) =>
       $direction === 'left' ? slideInFromLeft : slideInFromRight}
     1s ease-out forwards;
-
   animation-delay: ${({ $index = 0 }) => `${$index * 1}s`};
 
   @media (max-width: 768px) {
@@ -81,6 +80,7 @@ export const Description = styled.h3<{
     white-space: normal;
     border-right: none;
     max-width: 100%;
+    text-align: center;
   }
 
   /* Acessibilidade: respeita "prefers-reduced-motion" */

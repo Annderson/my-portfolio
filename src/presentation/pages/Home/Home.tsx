@@ -1,4 +1,4 @@
-import { TitleSection, PresentationSection } from './components';
+import { PresentationSection, TechStack } from './components';
 
 import * as S from './Home.styles';
 import { useHome } from './Home.hook';
@@ -9,7 +9,7 @@ const Home = () => {
   return (
     <S.Root>
       <PresentationSection profile={profile} />
-      <TitleSection />
+      <TechStack stack={profile.stack} />
     </S.Root>
   )
 };

@@ -10,6 +10,7 @@ const About = () => {
       <S.DescriptionContainer>
         {localesAbout.bio.map((text, index) => (
           <S.Description
+            key={text}
             $index={index}
             $direction={index % 2 === 0 ? 'right' : 'left'}
           >

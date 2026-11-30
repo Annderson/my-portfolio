@@ -6,7 +6,11 @@ export const translations: Record<Language, Translations> = {
     common: { switchLabel: 'EN' },
     home: {
       role: 'Desenvolvedor Full Stack',
-      contacts: { github: 'GitHub', linkedin: 'LinkedIn', email: 'Email' },
+      stack: {
+        whatWork: 'COM O QUE TRABALHO',
+        mayStack: 'Tecnologia com expertise',
+        technologiesAndTools: 'Tecnologias e ferramentas que utilizo para criar experiências digitais.'
+      }
     },
     about: {
       title: 'Sobre mim',
@@ -28,7 +32,11 @@ export const translations: Record<Language, Translations> = {
     common: { switchLabel: 'PT' },
     home: {
       role: 'Full Stack Developer',
-      contacts: { github: 'GitHub', linkedin: 'LinkedIn', email: 'Email' },
+      stack: {
+        whatWork: 'WHAT I WORK WITH',
+        mayStack: 'Tech with expertise',
+        technologiesAndTools: 'Technologies and tools I use to build digital experiences.'
+      }
     },
     about: {
       title: 'About me',

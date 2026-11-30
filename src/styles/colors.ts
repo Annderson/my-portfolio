@@ -12,5 +12,6 @@ export default {
   purpleC8: '#c8b1e4',
   red: '#d90429',
   yellow: '#ffe863',
+  yellowFd: '#fdefa0',
   white: '#ffffff',
 };
