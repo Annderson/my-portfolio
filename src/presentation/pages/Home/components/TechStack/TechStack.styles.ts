@@ -24,6 +24,7 @@ export const Section = styled.section`
   padding: 0px 24px;
   padding-top: 80px;
   width: 100%;
+  max-width: 1000px;
 `
 
 export const Header = styled.div`
@@ -58,7 +59,6 @@ export const Description = styled.p`
 `
 
 export const StackContainer = styled.div<StackContainerProps>`
-  max-width: 1000px;
   margin: 0 auto;
   padding: 30px 10px;
 

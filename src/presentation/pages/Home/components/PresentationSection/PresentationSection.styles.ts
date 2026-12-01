@@ -13,6 +13,7 @@ export const HomeContainer = styled.div`
   min-height: 100dvh;
   padding: 16px;
   width: 100%;
+  max-width: 1024px;
 
   @media (max-width: 1024px) {
     gap: 24px;

@@ -16,7 +16,6 @@ export const Root = styled.div`
   align-items: center;
   justify-content: center;
   width: 100vw;
-  max-width: 1024px;
   margin: 0 auto;
   height: auto;
   margin-bottom: 52px;

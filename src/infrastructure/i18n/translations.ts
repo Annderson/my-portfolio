@@ -9,7 +9,8 @@ export const translations: Record<Language, Translations> = {
       stack: {
         whatWork: 'COM O QUE TRABALHO',
         mayStack: 'Tecnologia com expertise',
-        technologiesAndTools: 'Tecnologias e ferramentas que utilizo para criar experiências digitais.'
+        technologiesAndTools: `Tecnologias e ferramentas que fazem parte da minha 
+          trajetória e que utilizo para criar experiências digitais.`
       }
     },
     about: {
@@ -35,7 +36,8 @@ export const translations: Record<Language, Translations> = {
       stack: {
         whatWork: 'WHAT I WORK WITH',
         mayStack: 'Tech with expertise',
-        technologiesAndTools: 'Technologies and tools I use to build digital experiences.'
+        technologiesAndTools: `Technologies and tools that are part of my professional 
+          journey and that I use to create digital experiences.`
       }
     },
     about: {

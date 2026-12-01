@@ -1,32 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { stacks } from '../../Home.helper';
 
 import * as S from './TechStack.styles';
-import { fontSizeByLevel, levelLabel, stacks } from './TechStack.helper';
+import { fontSizeByLevel, levelLabel } from './TechStack.helper';
 import type { TechStackProps } from './TechStack.types';
+import { useTechStack } from './TechStack.hook';
 
 export function TechStack({ stack }: TechStackProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [isVisible, setIsVisible] = useState<boolean>(false);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-
-    if (!section) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(section);
-
-    return () => observer.disconnect();
-  }, []);
+  const { isVisible, sectionRef } = useTechStack()
 
   return (
     <S.Section ref={sectionRef}>

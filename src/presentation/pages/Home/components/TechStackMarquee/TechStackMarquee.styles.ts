@@ -14,7 +14,7 @@ const marqueeAnimation = keyframes`
 export const Container = styled.section`
   width: 100vw;
   overflow: hidden;
-  padding: 24px 0;
+  padding: 12px 0;
   background-color: ${colors.purpleC8}33;
 
   mask-image: linear-gradient(
@@ -44,9 +44,7 @@ export const Container = styled.section`
 export const Track = styled.div`
   display: flex;
   width: max-content;
-
-  animation: ${marqueeAnimation} 45s linear infinite;
-
+  animation: ${marqueeAnimation} 30s linear infinite;
   will-change: transform;
 
   @media (prefers-reduced-motion: reduce) {
@@ -78,7 +76,7 @@ export const StackItem = styled.div`
 
   &:hover {
     color: ${colors.white};
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: 0 0 4px 2px ${colors.white};
   }
 `
@@ -88,7 +86,7 @@ export const StackIcon = styled.span`
   align-items: center;
   justify-content: center;
 
-  font-size: 24px;
+  font-size: 18px;
   color: inherit;
 
   transition:
