@@ -19,6 +19,5 @@ export const Root = styled.div`
   margin: 0 auto;
   height: auto;
   margin-bottom: 52px;
-  overflow-x: hidden;
 `;
 

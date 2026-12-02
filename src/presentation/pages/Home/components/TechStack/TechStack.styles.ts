@@ -1,7 +1,7 @@
-import styled, { css, keyframes } from 'styled-components'
-import type { StackContainerProps, StackItemProps } from './TechStack.types'
-import colors from '@/styles/colors'
-import dimensions from '@/styles/dimensions'
+import styled, { css, keyframes } from 'styled-components';
+import type { StackContainerProps, StackItemProps } from './TechStack.types';
+import colors from '@/styles/colors';
+import dimensions from '@/styles/dimensions';
 
 const fadeInUp = keyframes`
   from {
@@ -13,7 +13,7 @@ const fadeInUp = keyframes`
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-`
+`;
 
 export const Section = styled.section`
   display: flex;
@@ -25,14 +25,26 @@ export const Section = styled.section`
   padding-top: 80px;
   width: 100%;
   max-width: 1000px;
-`
+
+  @media (max-width: 768px) {
+    margin-top: 24px;
+  }
+
+  @media (max-width: 480px) {
+    margin-top: 48px;
+  }
+
+   @media (max-width: 390px) {
+    margin-top: 150px;
+  }
+`;
 
 export const Header = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${dimensions.px.size16};
   text-align: center;
-`
+`;
 
 export const Eyebrow = styled.span`
   color: ${colors.yellowFd};
@@ -40,23 +52,23 @@ export const Eyebrow = styled.span`
   font-size: 18px;
   letter-spacing: 4px;
   font-weight: bold;
-`
+`;
 
 export const Title = styled.h2`
   font-size: clamp(32px, 5vw, 52px);
   font-weight: 700;
   letter-spacing: -2px;
-`
+`;
 
 export const TitleHighlight = styled.span`
   color: #a3a3a3;
-`
+`;
 
 export const Description = styled.p`
   color: ${colors.yellowFd};
   font-size: 18px;
   line-height: 1.6;
-`
+`;
 
 export const StackContainer = styled.div<StackContainerProps>`
   margin: 0 auto;
@@ -75,7 +87,7 @@ export const StackContainer = styled.div<StackContainerProps>`
         animation: ${fadeInUp} 0.5s ease-out both;
       }
     `}
-`
+`;
 
 export const StackItem = styled.span<StackItemProps>`
   display: inline-flex;
@@ -122,4 +134,4 @@ export const StackItem = styled.span<StackItemProps>`
     transition: none;
     opacity: 1;
   }
-`
+`;

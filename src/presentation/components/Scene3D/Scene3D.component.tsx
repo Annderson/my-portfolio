@@ -6,8 +6,12 @@ import profileImg from '@/assets/img/profile2.png';
 
 import { Scene3DAvatarGrid } from './Scene3DAvatarGrid';
 import { CanvasWrapper } from './Scene3D.styles';
+import { useWindowWidth } from '@/presentation/hooks';
 
 export function Scene3D() {
+  const width = useWindowWidth();
+  const avatarScale = width < 768 ? 1.6 : 1.2;
+
   return (
     <CanvasWrapper>
       <Canvas camera={{ position: [0, 0, 10], fov: 55 }}>
@@ -19,7 +23,7 @@ export function Scene3D() {
         <Stars radius={90} depth={60} count={4000} factor={4} fade speed={1} />
 
         <Suspense fallback={null}>
-          <group position={[0, 0, 0]} scale={1.2}>
+          <group position={[0, 0, 0]} scale={avatarScale}>
             <Scene3DAvatarGrid imageUrl={profileImg} />
           </group>
         </Suspense>
