@@ -1,12 +1,14 @@
 import { Outlet } from 'react-router-dom';
 
-import { LanguageSwitcher } from '../../components/LanguageSwitcher/LanguageSwitcher.component';
 import logo from '@/assets/img/header.png';
 
+import { LanguageSwitcher } from '../../components/LanguageSwitcher/LanguageSwitcher.component';
+
 import * as S from './DefaultLayout.styles';
-import home from '@/locales/home';
+import { useDefaultLayout } from './DefaultLayout.hook';
 
 export function DefaultLayout() {
+  const { navList } = useDefaultLayout();
   return (
     <S.LayoutContainer>
       <S.Header>
@@ -16,9 +18,11 @@ export function DefaultLayout() {
 
         <S.HeaderRight>
           <S.Menu>
-            <S.MenuItem href="/">{home.initial.toUpperCase()}</S.MenuItem>
-            <S.MenuItem href="/about">{home.about.toUpperCase()}</S.MenuItem>
-            <S.MenuItem>{home.contact.toUpperCase()}</S.MenuItem>
+            {navList.map((nav) => (
+              <S.MenuItem key={`nav-${nav.id}`} href={nav.path}>
+                {nav.label.toUpperCase()}
+              </S.MenuItem>
+            ))}
           </S.Menu>
         </S.HeaderRight>
         <LanguageSwitcher />

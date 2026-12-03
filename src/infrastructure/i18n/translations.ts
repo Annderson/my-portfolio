@@ -28,6 +28,12 @@ export const translations: Record<Language, Translations> = {
         Acredito que tenho um perfil de desenvolvedor com boa capacidade de análise e lógica de programação.`
       ],
     },
+    nav: {
+      home: 'Início',
+      contact: 'Contato',
+      about: 'Sobre',
+      experiences: 'Experiências',
+    },
   },
   en: {
     common: { switchLabel: 'PT' },
@@ -54,6 +60,12 @@ export const translations: Record<Language, Translations> = {
         I have led development teams and learned that a strong team is built day by day—which is what enables us to overcome obstacles together. 
         I believe my profile as a developer is characterized by strong analytical skills and a solid grasp of programming logic.`
       ]
-    }
+    },
+    nav: {
+      home: 'Home',
+      contact: 'Contact',
+      about: 'About',
+      experiences: 'Experiences',
+    },
   },
 };

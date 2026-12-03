@@ -1,3 +1,4 @@
+import type { NavId } from "./Nav";
 import type { Stack } from "./Profile";
 
 export interface Home {
@@ -18,4 +19,5 @@ export interface Translations {
   common: Common;
   home: Home;
   about: About;
+  nav: Record<NavId, string>;
 }

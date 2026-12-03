@@ -1,15 +1,5 @@
 import styled from 'styled-components';
 
-export const MainContainer = styled.main`
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-
-  overflow: hidden;
-  background-color: ${({ theme }) => theme.colors.background};
-`;
-
-
 export const Root = styled.div`
   display: flex;
   flex-direction: column;
