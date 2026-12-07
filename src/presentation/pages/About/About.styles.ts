@@ -6,6 +6,7 @@ export const Root = styled.div`
   align-items: center;
   display: flex;
   flex-direction: column;
+  font-family: 'LXGWWenKaiTC-Light';
   height: auto;
   gap: 50px;
   margin-top: 50px;
@@ -58,7 +59,6 @@ export const Description = styled.h3<{
   $direction?: 'left' | 'right';
   $index?: number;
 }>`
-  font-family: 'LXGWWenKaiTC-Light';
   font-size: ${dimensions.px.size24};
   letter-spacing: 1px;
   white-space: wrap;
