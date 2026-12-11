@@ -6,7 +6,6 @@ export const Root = styled.div`
   align-items: center;
   display: flex;
   flex-direction: column;
-  font-family: 'LXGWWenKaiTC-Light';
   height: auto;
   gap: 50px;
   margin-top: 50px;
@@ -83,7 +82,6 @@ export const Description = styled.h3<{
     text-align: center;
   }
 
-  /* Acessibilidade: respeita "prefers-reduced-motion" */
   @media (prefers-reduced-motion: reduce) {
     animation: none;
     opacity: 1;

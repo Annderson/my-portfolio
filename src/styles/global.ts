@@ -80,9 +80,9 @@ export default createGlobalStyle`
             border-radius: 5px;
         }
     }
-    
+
     body {
-        font-family: 'Merienda-Regular';
+        font-family: 'LXGWWenKaiTC-Light';
         overflow-x: hidden;
     }
 
