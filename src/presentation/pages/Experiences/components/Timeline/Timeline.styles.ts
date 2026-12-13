@@ -1,10 +1,61 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 import colors from '@/styles/colors';
 import dimensions from '@/styles/dimensions';
 
 const LINE_WIDTH = dimensions.px.size2;
 const MARKER_SIZE = dimensions.px.size18;
+
+const drawLine = keyframes`
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+`;
+
+const markerPop = keyframes`
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+`;
+
+/** Entrada dos itens: deslizam da esquerda, crescem e perdem o desfoque. */
+const revealItem = keyframes`
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateX(-80px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateX(0) scale(1);
+  }
+`;
+
+const revealHighlight = keyframes`
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(56px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+`;
 
 export const Timeline = styled.ol`
   display: flex;
@@ -16,17 +67,23 @@ export const Timeline = styled.ol`
   width: 100%;
 `;
 
-export const TimelineItem = styled.li`
+export const TimelineItem = styled.li<{ $isRevealed?: boolean }>`
   display: flex;
   gap: ${dimensions.px.size24};
   padding-bottom: ${dimensions.px.size50};
   position: relative;
 
+  opacity: ${({ $isRevealed }) => ($isRevealed ? 1 : 0)};
+  will-change: opacity, transform, filter;
+
+  animation: ${({ $isRevealed }) => ($isRevealed ? revealItem : 'none')}
+    1s cubic-bezier(0.16, 1, 0.3, 1) both;
+
   &:last-child {
     padding-bottom: 0;
   }
 
-  /* Linha contínua da timeline */
+  /* Linha contínua da timeline, desenhada junto com o item em 1.2s */
   &::before {
     background: linear-gradient(
       to bottom,
@@ -39,14 +96,32 @@ export const TimelineItem = styled.li`
     top: ${dimensions.px.size10};
     bottom: 0;
     width: ${LINE_WIDTH};
+    transform-origin: top;
+
+    animation: ${({ $isRevealed }) => ($isRevealed ? drawLine : 'none')} 1.2s
+      cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   &:last-child::before {
     display: none;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    animation: none;
+
+    &::before {
+      animation: none;
+      transform: none;
+    }
+  }
 `;
 
-export const Marker = styled.span<{ $secondary?: boolean }>`
+export const Marker = styled.span<{
+  $secondary?: boolean;
+  $delay?: number;
+  $isRevealed?: boolean;
+}>`
   align-items: center;
   background-color: ${colors.yellow};
   border: ${dimensions.px.size4} solid ${colors.purpleDark};
@@ -66,6 +141,12 @@ export const Marker = styled.span<{ $secondary?: boolean }>`
   position: relative;
   z-index: 1;
 
+  opacity: ${({ $isRevealed }) => ($isRevealed ? 1 : 0)};
+
+  animation: ${({ $isRevealed }) => ($isRevealed ? markerPop : 'none')} 0.6s
+    cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: ${({ $delay = 0 }) => `${$delay}s`};
+
   ${({ $secondary }) =>
     $secondary &&
     `
@@ -76,6 +157,11 @@ export const Marker = styled.span<{ $secondary?: boolean }>`
       width: ${dimensions.px.size10};
       margin-top: ${dimensions.px.size18};
     `}
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    animation: none;
+  }
 `;
 
 export const Content = styled.div`
@@ -85,14 +171,26 @@ export const Content = styled.div`
   width: 100%;
 `;
 
-export const Highlight = styled.div`
+export const Highlight = styled.div<{ $isRevealed?: boolean; $delay?: number }>`
   align-items: flex-start;
   display: flex;
   gap: ${dimensions.px.size12};
   width: 100%;
 
+  opacity: ${({ $isRevealed }) => ($isRevealed ? 1 : 0)};
+
+  animation: ${({ $isRevealed }) =>
+      $isRevealed ? revealHighlight : 'none'}
+    0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: ${({ $delay = 0 }) => `${$delay}s`};
+
   @media (max-width: 480px) {
     gap: ${dimensions.px.size8};
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    animation: none;
   }
 `;
 

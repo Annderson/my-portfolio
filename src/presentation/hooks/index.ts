@@ -1,1 +1,2 @@
-export * from './useWindowWidth'
+export * from './useRevealOnScroll';
+export * from './useWindowWidth';

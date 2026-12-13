@@ -9,10 +9,12 @@ const Experiences = () => {
 
   return (
     <S.Root>
-      <S.Header>
-        <LuBriefcaseBusiness size={32} />
-        <S.Title>{localesExperiences.title}</S.Title>
-        <S.Subtitle>{localesExperiences.subtitle}</S.Subtitle>
+      <S.Header $index={0}>
+        <S.IconBox $index={1}>
+          <LuBriefcaseBusiness size={32} />
+        </S.IconBox>
+        <S.Title $index={2}>{localesExperiences.title}</S.Title>
+        <S.Subtitle $index={3}>{localesExperiences.subtitle}</S.Subtitle>
       </S.Header>
 
       <S.TimelineContainer>
