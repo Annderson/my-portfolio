@@ -28,3 +28,8 @@ export default {
 - Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
 - Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
 - Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+# Git hooks
+
+The repository installs its Git hooks through the `prepare` script when dependencies are installed. The pre-commit hook runs ESLint and TypeScript checks. The pre-push hook runs those checks and creates a production build.
+
+Run `yarn test` for the unit test suite or `yarn test:watch` while developing. The pre-commit hook runs lint, TypeScript checks, and unit tests; the pre-push hook also verifies the production build.
