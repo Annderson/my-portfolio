@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { GetExperiences } from '@/application/useCases/GetExperiences';
 import { StaticExperiencesRepository } from '@/infrastructure/repositories/StaticExperiencesRepository';
-import { useLanguage } from '../../contexts/LanguageContext/LanguageContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export function useExperiences() {
   const { language } = useLanguage();

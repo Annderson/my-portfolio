@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider } from 'styled-components';
 
 import { theme } from '@/styles/theme';
-import { LanguageProvider, useLanguage } from '@/presentation/contexts/LanguageContext/LanguageContext';
+import { LanguageProvider, useLanguage } from '@/presentation/contexts/LanguageContext';
 import Home from '@/presentation/pages/Home/Home';
 import About from '@/presentation/pages/About/About';
 import Experiences from '@/presentation/pages/Experiences/Experiences';

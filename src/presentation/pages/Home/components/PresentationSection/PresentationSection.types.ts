@@ -1,4 +1,4 @@
-import type { Profile } from "@/domain/entities/Profile";
+import type { Profile } from '@/domain/entities/Profile';
 
 export interface PresentationSectionProps {
   profile: Profile;

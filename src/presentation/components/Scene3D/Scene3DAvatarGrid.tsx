@@ -4,6 +4,11 @@ import { TextureLoader, Group, MathUtils } from 'three';
 import { useCursor } from '@react-three/drei';
 import type { Scene3DAvatarGridProps, TileData } from './Scene3D.types';
 
+function seededRandom(seed: number) {
+  const value = Math.sin(seed * 12.9898) * 43758.5453;
+  return value - Math.floor(value);
+}
+
 export function Scene3DAvatarGrid({
   imageUrl,
   position = [0, 0, 0],
@@ -43,14 +48,15 @@ export function Scene3DAvatarGrid({
 
         // Posição inicial: afastada do centro em X, Y e Z,
         // com um pouco de aleatoriedade para parecer "explosão"
-        const dirX = finalPos[0] === 0 ? (Math.random() - 0.5) : Math.sign(finalPos[0]);
-        const dirY = finalPos[1] === 0 ? (Math.random() - 0.5) : Math.sign(finalPos[1]);
+        const seed = x * rows + y;
+        const dirX = finalPos[0] === 0 ? seededRandom(seed + 1) - 0.5 : Math.sign(finalPos[0]);
+        const dirY = finalPos[1] === 0 ? seededRandom(seed + 2) - 0.5 : Math.sign(finalPos[1]);
 
         const startPos: [number, number, number] = [
-          finalPos[0] + dirX * introSpread * (0.6 + Math.random() * 0.6),
-          finalPos[1] + dirY * introSpread * (0.6 + Math.random() * 0.6),
+          finalPos[0] + dirX * introSpread * (0.6 + seededRandom(seed + 3) * 0.6),
+          finalPos[1] + dirY * introSpread * (0.6 + seededRandom(seed + 4) * 0.6),
           // Peças vêm de trás (Z negativo) ou da frente
-          (Math.random() - 0.5) * introSpread * 2,
+          (seededRandom(seed + 5) - 0.5) * introSpread * 2,
         ];
 
         const distanceFromCenter = Math.hypot(

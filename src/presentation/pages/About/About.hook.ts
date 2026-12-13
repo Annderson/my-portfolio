@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { GetAbout } from '@/application/useCases/GetAbout';
 import { StaticAboutRepository } from '@/infrastructure/repositories/StaticAboutRepository';
-import { useLanguage } from '../../contexts/LanguageContext/LanguageContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export function useAbout() {
   const { language } = useLanguage();

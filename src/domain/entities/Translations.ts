@@ -1,6 +1,6 @@
-import type { ExperienceItem } from "./Experience";
-import type { NavId } from "./Nav";
-import type { Stack } from "./Profile";
+import type { ExperienceItem } from './Experience';
+import type { NavId } from './Nav';
+import type { Stack } from './Profile';
 
 export interface Home {
   role: string;

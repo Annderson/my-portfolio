@@ -30,6 +30,6 @@ export default {
 - Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
 # Git hooks
 
-The repository installs its Git hooks through the `prepare` script when dependencies are installed. The pre-commit hook applies `eslint --fix` to staged JavaScript and TypeScript files, then runs TypeScript checks and unit tests. The pre-push hook runs lint, type checks, unit tests, and a production build.
+The repository installs its Git hooks through the `prepare` script when dependencies are installed. The pre-commit hook applies `eslint --fix` to staged JavaScript and TypeScript files, then runs TypeScript checks and unit tests. The pre-push hook runs `yarn lint:fix` across the project, then runs lint, type checks, unit tests, and a production build.
 
 Run `yarn test` for the unit test suite or `yarn test:watch` while developing.

@@ -1,4 +1,4 @@
-import type { Texture } from "three";
+import type { Texture } from 'three';
 
 export interface Scene3DAvatarGridProps {
   imageUrl: string;

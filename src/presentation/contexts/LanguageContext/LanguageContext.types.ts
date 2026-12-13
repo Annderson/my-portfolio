@@ -1,5 +1,5 @@
-import { LanguageEnum, type Language } from "@/application/useCases/GetProfile";
-import { createContext } from "react";
+import { LanguageEnum, type Language } from '@/application/useCases/GetProfile';
+import { createContext } from 'react';
 
 export interface LanguageContextValue {
   language: Language;

@@ -1,4 +1,4 @@
-import type { Stack } from "@/domain/entities/Profile"
+import type { Stack } from '@/domain/entities/Profile'
 
 export interface StackContainerProps {
   $isVisible: boolean

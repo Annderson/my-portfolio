@@ -1,11 +1,4 @@
-import {
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { LanguageEnum, type Language } from '@/application/useCases/GetProfile';
 import {
   LanguageContext,
@@ -62,9 +55,3 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function useLanguage() {
-  const ctx = useContext(LanguageContext);
-  if (!ctx)
-    throw new Error('useLanguage must be used within a LanguageProvider');
-  return ctx;
-}

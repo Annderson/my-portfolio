@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { GetProfile } from '@/application/useCases/GetProfile';
 import { StaticProfileRepository } from '@/infrastructure/repositories/StaticProfileRepository';
-import { useLanguage } from '../../contexts/LanguageContext/LanguageContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export function useHome() {
   const { language } = useLanguage();

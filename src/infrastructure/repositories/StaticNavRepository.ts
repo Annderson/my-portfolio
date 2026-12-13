@@ -1,5 +1,5 @@
-import type { NavRepository } from "@/application/useCases/GetNav";
-import type { NavItem } from "@/domain/entities/Nav";
+import type { NavRepository } from '@/application/useCases/GetNav';
+import type { NavItem } from '@/domain/entities/Nav';
 
 export class StaticNavRepository implements NavRepository {
   get(): NavItem[] {

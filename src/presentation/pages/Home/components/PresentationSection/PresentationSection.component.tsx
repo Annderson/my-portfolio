@@ -5,7 +5,7 @@ import { Scene3D } from '@/presentation/components';
 import * as S from './PresentationSection.styles';
 import type { PresentationSectionProps } from './PresentationSection.types';
 
-export const IconComponentMap: Record<string, React.ReactNode> = {
+const IconComponentMap: Record<string, React.ReactNode> = {
   github: <VscGithub size={32} />,
   linkedin: <TfiLinkedin size={32} />,
   email: <VscMail size={32} />,
