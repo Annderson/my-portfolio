@@ -11,9 +11,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "yarn lint && yarn typecheck && yarn test",
+    "check": "yarn run lint && yarn run typecheck && yarn run test",
     "prepare": "git config core.hooksPath .githooks",
     "preview": "vite preview"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": "eslint --fix"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -37,12 +40,13 @@
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "@vitejs/plugin-react-swc": "^4.3.3",
-    "eslint": "^10.15.0",
+    "eslint": "^8.57.1",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.8",
+    "eslint-plugin-react-refresh": "^0.4.24",
     "jsdom": "^31.2.0",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.1",
-    "typescript": "^7.0.2",
+    "typescript": "^5.9.3",
     "vite": "^8.3.8",
     "vitest": "^5.1.2"
   }

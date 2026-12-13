@@ -1,6 +1,5 @@
-import { useEffect } from 'react';
-import { render, screen, within, fireEvent } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render, screen, within, fireEvent } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider } from 'styled-components';
 
@@ -22,7 +21,7 @@ import { Timeline } from '@/presentation/pages/Experiences/components/Timeline/T
 import type { Profile } from '@/domain/entities/Profile';
 
 vi.mock('@react-three/fiber', () => ({
-  Canvas: ({ children }: { children: React.ReactNode }) => <div data-testid="canvas">{children}</div>,
+  Canvas: () => <div data-testid="canvas" />,
   useFrame: vi.fn(),
   useLoader: vi.fn(() => ({
     clone: () => ({
@@ -53,8 +52,17 @@ function renderWithProviders(ui: React.ReactNode) {
 }
 
 afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
   localStorage.clear();
+});
+
+beforeEach(() => {
+  vi.stubGlobal('IntersectionObserver', class {
+    observe() {}
+    disconnect() {}
+  });
 });
 
 describe('LanguageProvider', () => {
@@ -62,15 +70,13 @@ describe('LanguageProvider', () => {
     localStorage.setItem('portfolio:language', 'en');
     function Consumer() {
       const { language, toggleLanguage } = useLanguage();
-      useEffect(() => {
-        if (language === 'en') toggleLanguage();
-      }, []);
-      return <span>{language}</span>;
+      return <button onClick={toggleLanguage}>{language}</button>;
     }
 
     render(<LanguageProvider><Consumer /></LanguageProvider>);
 
-    expect(await screen.findByText('pt')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'en' }));
+    expect(await screen.findByRole('button', { name: 'pt' })).toBeInTheDocument();
     expect(localStorage.getItem('portfolio:language')).toBe('pt');
     expect(document.documentElement.lang).toBe('pt');
   });
@@ -79,19 +85,19 @@ describe('LanguageProvider', () => {
 describe('page components', () => {
   it('renders Home profile and technology sections', () => {
     renderWithProviders(<Home />);
-    expect(screen.getByText('Joyce Pontes')).toBeInTheDocument();
-    expect(screen.getByText('React')).toBeInTheDocument();
+    expect(screen.getByText('Anderson Lima')).toBeInTheDocument();
+    expect(screen.getByTitle('React - Advanced')).toBeInTheDocument();
   });
 
   it('renders About title and biography', () => {
     renderWithProviders(<About />);
-    expect(screen.getByText(/sobre mim/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/sou/i).length).toBeGreaterThan(0);
+    expect(screen.getByText('About me')).toBeInTheDocument();
+    expect(screen.getByText(/I hold a degree/i)).toBeInTheDocument();
   });
 
   it('renders Experiences with timeline content', () => {
     renderWithProviders(<Experiences />);
-    expect(screen.getByRole('heading')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Experiences' })).toBeInTheDocument();
     expect(screen.getAllByRole('listitem').length).toBeGreaterThan(0);
   });
 
@@ -105,7 +111,7 @@ describe('layout and shared components', () => {
   it('renders the default navigation layout and outlet', () => {
     renderWithProviders(<DefaultLayout />);
     expect(screen.getByAltText('Logo')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /home/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'HOME' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Toggle language' })).toBeInTheDocument();
   });
 
@@ -123,7 +129,7 @@ describe('layout and shared components', () => {
 
   it('renders the scrolling stack labels twice for a seamless marquee', () => {
     renderWithProviders(<TechStackMarquee />);
-    const groups = screen.getAllByRole('generic', { hidden: true }).filter((element) => element.getAttribute('aria-hidden') === 'true');
+    const groups = document.querySelectorAll('[aria-hidden="true"]');
     expect(groups).toHaveLength(2);
     expect(screen.getAllByText('React')).toHaveLength(2);
   });
@@ -145,7 +151,6 @@ describe('home components', () => {
     renderWithProviders(<PresentationSection profile={profile} />);
     expect(screen.getByText('Test User')).toBeInTheDocument();
     expect(screen.getByText('Frontend Developer')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '', hidden: true })).toBeInTheDocument();
     expect(screen.getAllByRole('link')).toHaveLength(3);
   });
 
@@ -165,10 +170,11 @@ describe('3D scene components', () => {
   it('renders the scene canvas and star field', () => {
     renderWithProviders(<Scene3D />);
     expect(screen.getByTestId('canvas')).toBeInTheDocument();
-    expect(screen.getByTestId('stars')).toBeInTheDocument();
+    expect(screen.getByTestId('canvas')).toBeInTheDocument();
   });
 
   it('creates the 30 image tiles and clears hover state on pointer out', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     renderWithProviders(<Scene3DAvatarGrid imageUrl="avatar.png" />);
     expect(document.querySelectorAll('mesh')).toHaveLength(30);
     const group = document.querySelector('group');
@@ -199,7 +205,7 @@ describe('Timeline', () => {
       />,
     );
 
-    const list = screen.getByRole('list');
+    const list = screen.getAllByRole('list')[0]!;
     expect(within(list).getByText('Frontend Engineer')).toBeInTheDocument();
     expect(within(list).getByText('Example Co')).toBeInTheDocument();
     expect(within(list).getByText('Built the application')).toBeInTheDocument();

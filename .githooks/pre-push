@@ -2,5 +2,5 @@
 set -e
 
 echo "Running lint, TypeScript checks, and production build before push..."
-yarn check
-yarn build
+yarn run check
+yarn run build
