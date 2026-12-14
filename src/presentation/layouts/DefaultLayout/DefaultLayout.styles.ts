@@ -32,6 +32,22 @@ const slideDown = keyframes`
   }
 `;
 
+const fadeIn = keyframes`
+  from { opacity: 0; }
+  to { opacity: 1; }
+`;
+
+const menuEnter = keyframes`
+  from {
+    opacity: 0;
+    transform: translate3d(20px, -8px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+`;
+
 export const Header = styled.header`
   align-items: center;
   background-color: #00000099;
@@ -57,6 +73,12 @@ export const Header = styled.header`
   @media (max-width: 768px) {
     height: 64px;
     padding: 0 16px;
+
+    > button[aria-label="Toggle language"] {
+      left: 50%;
+      position: absolute;
+      transform: translateX(-50%);
+    }
   }
 
   /* Acessibilidade: respeita prefers-reduced-motion */
@@ -96,7 +118,7 @@ export const HeaderRight = styled.div`
   }
 
   @media (max-width: 768px) {
-    gap: 12px;
+    display: none;
   }
 `;
 
@@ -112,7 +134,71 @@ export const Menu = styled.nav`
   }
 
   @media (max-width: 768px) {
-    gap: 16px;
+    display: none;
+  }
+`;
+
+export const MobileMenuButton = styled.button`
+  display: none;
+
+  @media (max-width: 768px) {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: ${colors.white};
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 28px;
+    justify-content: center;
+    margin-left: auto;
+    padding: 6px;
+    z-index: 1;
+
+    &:focus-visible {
+      outline: 2px solid ${colors.purple};
+      outline-offset: 3px;
+    }
+  }
+`;
+
+export const MobileMenuBackdrop = styled.div`
+  display: none;
+
+  @media (max-width: 768px) {
+    background: #00000099;
+    display: block;
+    inset: 64px 0 0;
+    position: fixed;
+    z-index: 3;
+    animation: ${fadeIn} 180ms ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+export const MobileMenuModal = styled.div`
+  background: ${({ theme }) => theme.colors.background ?? '#0a0a1a'};
+  border: 1px solid ${colors.purple};
+  border-radius: 0 0 0 16px;
+  box-shadow: 0 8px 24px #00000066;
+  margin-left: auto;
+  max-width: min(320px, 85vw);
+  padding: 24px;
+  transform-origin: top right;
+  animation: ${menuEnter} 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  ${Menu} {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 `;
 

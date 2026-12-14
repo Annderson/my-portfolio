@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 
 import { renderWithProviders } from '@/test/test-utils';
 import { DefaultLayout } from './DefaultLayout';
@@ -10,5 +10,14 @@ describe('DefaultLayout', () => {
     expect(screen.getByAltText('Logo')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'HOME' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Toggle language' })).toBeInTheDocument();
+  });
+
+  it('opens the mobile navigation modal from the menu button', () => {
+    const { container } = renderWithProviders(<DefaultLayout />);
+    // jsdom does not apply the mobile media query, so query the CSS-hidden control directly.
+    fireEvent.click(container.querySelector<HTMLButtonElement>('[aria-label="Abrir menu"]')!);
+
+    expect(container.querySelector('[role="dialog"]')).toBeInTheDocument();
+    expect(container.querySelector('[aria-label="Fechar menu"]')).toHaveAttribute('aria-expanded', 'true');
   });
 });
