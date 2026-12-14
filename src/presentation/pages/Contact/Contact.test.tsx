@@ -5,8 +5,17 @@ import { renderWithProviders } from '@/test/test-utils';
 import Contact from './Contact';
 
 describe('Contact', () => {
-  it('renders the maintenance message', () => {
+  it('renders the contact channels and their links', () => {
+    localStorage.setItem('portfolio:language', 'pt');
     renderWithProviders(<Contact />);
-    expect(screen.getByText('Tela em manutenção')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Vamos conversar?' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /E-mail: anderson\.rl\.tr@gmail\.com/i }))
+      .toHaveAttribute('href', 'mailto:anderson.rl.tr@gmail.com');
+    expect(screen.getByRole('link', { name: /WhatsApp: \+55 \(19\) 99299-9539/i }))
+      .toHaveAttribute('href', 'https://wa.me/5519992999539');
+    expect(screen.getByRole('link', { name: /LinkedIn: anderson-r-lima/i }))
+      .toHaveAttribute('href', 'https://www.linkedin.com/in/anderson-r-lima/');
+    expect(screen.getByRole('link', { name: /GitHub: Annderson/i }))
+      .toHaveAttribute('href', 'https://github.com/Annderson');
   });
 });

@@ -23,10 +23,20 @@ export interface Common {
   switchLabel: string;
 }
 
+export interface ContactPage {
+  title: string;
+  subtitle: string;
+  email: string;
+  whatsapp: string;
+  linkedin: string;
+  github: string;
+}
+
 export interface Translations {
   common: Common;
   home: Home;
   about: About;
   experiences: Experiences;
+  contact: ContactPage;
   nav: Record<NavId, string>;
 }
