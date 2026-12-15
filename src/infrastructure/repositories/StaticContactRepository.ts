@@ -17,12 +17,12 @@ const contactChannels: Omit<ContactChannel, 'label'>[] = [
   {
     id: 'linkedin',
     url: 'https://www.linkedin.com/in/anderson-r-lima/',
-    value: 'anderson-r-lima',
+    value: 'https://www.linkedin.com/in/anderson-r-lima/',
   },
   {
     id: 'github',
     url: 'https://github.com/Annderson',
-    value: 'Annderson',
+    value: 'https://github.com/Annderson',
   },
 ];
 

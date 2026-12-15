@@ -13,9 +13,9 @@ describe('Contact', () => {
       .toHaveAttribute('href', 'mailto:anderson.rl.tr@gmail.com');
     expect(screen.getByRole('link', { name: /WhatsApp: \+55 \(19\) 99299-9539/i }))
       .toHaveAttribute('href', 'https://wa.me/5519992999539');
-    expect(screen.getByRole('link', { name: /LinkedIn: anderson-r-lima/i }))
+    expect(screen.getByRole('link', { name: /LinkedIn: https:\/\/www\.linkedin\.com\/in\/anderson-r-lima\//i }))
       .toHaveAttribute('href', 'https://www.linkedin.com/in/anderson-r-lima/');
-    expect(screen.getByRole('link', { name: /GitHub: Annderson/i }))
+    expect(screen.getByRole('link', { name: /GitHub: https:\/\/github\.com\/Annderson/i }))
       .toHaveAttribute('href', 'https://github.com/Annderson');
   });
 });

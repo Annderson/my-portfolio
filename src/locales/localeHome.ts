@@ -2,7 +2,7 @@ import type { Home } from '@/domain/entities/Translations';
 
 export const localeHome = {
   pt: {
-    role: 'Desenvolvedor Full Stack',
+    role: 'Desenvolvedor Full Stack Sênior',
     stack: {
       whatWork: 'COM O QUE TRABALHO',
       mayStack: 'Tecnologia com expertise',
@@ -11,7 +11,7 @@ export const localeHome = {
     },
   },
   en: {
-    role: 'Full Stack Developer',
+    role: 'Senior Full Stack Developer',
     stack: {
       whatWork: 'WHAT I WORK WITH',
       mayStack: 'Tech with expertise',
