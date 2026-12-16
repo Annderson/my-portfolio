@@ -8,9 +8,8 @@ export const HomeContainer = styled.div`
   box-sizing: border-box;
   display: flex;
   gap: 32px;
+  height: 100vh;
   justify-content: space-between;
-  min-height: 100vh;
-  min-height: 100dvh;
   padding: 16px;
   width: 100%;
   max-width: 1024px;
@@ -23,6 +22,7 @@ export const HomeContainer = styled.div`
     flex-direction: column;
     justify-content: center;
     gap: 32px;
+    height: auto;
     padding: 24px 16px;
   }
 `;
@@ -37,7 +37,7 @@ export const ContentWrapper = styled.div`
   @media (max-width: 768px) {
     max-width: 100%;
     width: 100%;
-    height: auto;
+    height: 200px;
     justify-content: center;
     gap: 32px;
     text-align: center;

@@ -23,6 +23,14 @@ const profile: Profile = {
     { id: 'email', label: 'Email', url: 'mailto:test@example.com' },
   ],
   stack: { whatWork: 'What I do', mayStack: 'My stack', technologiesAndTools: 'Tools' },
+  resume: {
+    title: 'Resume', description: '', downloadLabel: '', preparingLabel: '', errorLabel: '',
+    experienceSection: '', contactSection: '', technologiesLabel: '', layoutLegend: '',
+    modernLayout: '', modernLayoutDescription: '', classicLayout: '', classicLayoutDescription: '',
+    atsLayout: '', atsLayoutDescription: '', combinedLayout: '', combinedLayoutDescription: '',
+    technologySection: '', advancedLevel: '', intermediateLevel: '', basicLevel: '',
+  },
+  education: { title: '', university: '', faculty: '', degree: '', completion: '' },
 };
 
 describe('PresentationSection', () => {

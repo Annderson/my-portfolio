@@ -16,10 +16,10 @@ export function ResumeDownloadSection(props: ResumeDownloadSectionProps) {
 
   return (
     <S.Section aria-labelledby="resume-download-title">
-      <S.Title id="resume-download-title">{props.labels.title}</S.Title>
-      <S.Description>{props.labels.description}</S.Description>
+      <S.Title id="resume-download-title">{props.profile.resume.title}</S.Title>
+      <S.Description>{props.profile.resume.description}</S.Description>
       <S.LayoutFieldset>
-        <S.LayoutLegend>{props.labels.layoutLegend}</S.LayoutLegend>
+        <S.LayoutLegend>{props.profile.resume.layoutLegend}</S.LayoutLegend>
         <S.LayoutOptions>
           {layoutOptions.map((option) => (
             <S.LayoutOption
@@ -48,11 +48,11 @@ export function ResumeDownloadSection(props: ResumeDownloadSectionProps) {
       >
         <FiDownload aria-hidden="true" />
         {isGenerating
-          ? props.labels.preparingLabel
-          : props.labels.downloadLabel}
+          ? props.profile.resume.preparingLabel
+          : props.profile.resume.downloadLabel}
       </S.DownloadButton>
       {hasError && (
-        <S.ErrorMessage role="alert">{props.labels.errorLabel}</S.ErrorMessage>
+        <S.ErrorMessage role="alert">{props.profile.resume.errorLabel}</S.ErrorMessage>
       )}
     </S.Section>
   );

@@ -10,9 +10,43 @@ export interface Stack {
   technologiesAndTools: string;
 }
 
+export interface EducationInformation {
+  title: string;
+  university: string;
+  faculty: string;
+  degree: string;
+  completion: string;
+}
+
+export interface ResumeLabels {
+  title: string;
+  description: string;
+  downloadLabel: string;
+  preparingLabel: string;
+  errorLabel: string;
+  experienceSection: string;
+  contactSection: string;
+  technologiesLabel: string;
+  layoutLegend: string;
+  modernLayout: string;
+  modernLayoutDescription: string;
+  classicLayout: string;
+  classicLayoutDescription: string;
+  atsLayout: string;
+  atsLayoutDescription: string;
+  combinedLayout: string;
+  combinedLayoutDescription: string;
+  technologySection: string;
+  advancedLevel: string;
+  intermediateLevel: string;
+  basicLevel: string;
+}
+
 export interface Profile {
   name: string;
   role: string;
   contacts: Contact[];
   stack: Stack;
+  resume: ResumeLabels;
+  education: EducationInformation;
 }

@@ -1,4 +1,4 @@
-import type { EducationInformation } from '@/domain/entities/Translations';
+import type { EducationInformation } from '@/domain/entities/Profile';
 
 export const localeEducation = {
   pt: {

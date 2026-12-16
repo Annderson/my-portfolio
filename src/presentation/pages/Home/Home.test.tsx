@@ -18,7 +18,7 @@ describe('Home', () => {
     renderWithProviders(<Home />);
     expect(screen.getByText('Anderson Lima')).toBeInTheDocument();
     expect(screen.getByTitle('React - Advanced')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Download résumé PDF' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Download' })).toBeInTheDocument();
     const classicLayout = screen.getByRole('radio', { name: /Classic/ });
     fireEvent.click(classicLayout);
     expect(classicLayout).toBeChecked();

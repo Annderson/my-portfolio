@@ -1,6 +1,6 @@
 import type { ExperienceItem } from './Experience';
 import type { NavId } from './Nav';
-import type { Stack } from './Profile';
+import type { EducationInformation, ResumeLabels, Stack } from './Profile';
 
 export interface Home {
   role: string;
@@ -30,38 +30,6 @@ export interface ContactPage {
   whatsapp: string;
   linkedin: string;
   github: string;
-}
-
-export interface ResumeLabels {
-  title: string;
-  description: string;
-  downloadLabel: string;
-  preparingLabel: string;
-  errorLabel: string;
-  experienceSection: string;
-  contactSection: string;
-  technologiesLabel: string;
-  layoutLegend: string;
-  modernLayout: string;
-  modernLayoutDescription: string;
-  classicLayout: string;
-  classicLayoutDescription: string;
-  atsLayout: string;
-  atsLayoutDescription: string;
-  combinedLayout: string;
-  combinedLayoutDescription: string;
-  technologySection: string;
-  advancedLevel: string;
-  intermediateLevel: string;
-  basicLevel: string;
-}
-
-export interface EducationInformation {
-  title: string;
-  university: string;
-  faculty: string;
-  degree: string;
-  completion: string;
 }
 
 export interface Translations {

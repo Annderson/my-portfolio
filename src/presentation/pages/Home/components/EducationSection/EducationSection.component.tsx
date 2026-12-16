@@ -1,12 +1,13 @@
-import type { EducationInformation } from '@/domain/entities/Translations';
+import type { Profile } from '@/domain/entities/Profile';
 
 import * as S from './EducationSection.styles';
 
 interface EducationSectionProps {
-  education: EducationInformation;
+  profile: Profile;
 }
 
-export function EducationSection({ education }: EducationSectionProps) {
+export function EducationSection({ profile }: EducationSectionProps) {
+  const { education } = profile;
   return (
     <S.Section aria-labelledby="education-section-title">
       <S.Title id="education-section-title">{education.title}</S.Title>

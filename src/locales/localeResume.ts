@@ -1,10 +1,10 @@
-import type { ResumeLabels } from '@/domain/entities/Translations';
+import type { ResumeLabels } from '@/domain/entities/Profile';
 
 export const localeResume = {
   pt: {
     title: 'Currículo profissional',
     description: 'Baixe meu currículo em PDF com experiências profissionais e contatos.',
-    downloadLabel: 'Baixar currículo em PDF',
+    downloadLabel: 'Baixar',
     preparingLabel: 'Preparando PDF…',
     errorLabel: 'Não foi possível gerar o PDF. Tente novamente.',
     experienceSection: 'Experiência profissional',
@@ -27,7 +27,7 @@ export const localeResume = {
   en: {
     title: 'Professional résumé',
     description: 'Download my PDF résumé with professional experience and contact details.',
-    downloadLabel: 'Download résumé PDF',
+    downloadLabel: 'Download',
     preparingLabel: 'Preparing PDF…',
     errorLabel: 'Could not generate the PDF. Please try again.',
     experienceSection: 'Professional experience',

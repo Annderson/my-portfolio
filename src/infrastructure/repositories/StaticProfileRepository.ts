@@ -30,6 +30,8 @@ export class StaticProfileRepository implements ProfileRepository {
         },
       ],
       stack: translation.home.stack,
+      resume: translation.resume,
+      education: translation.education,
     };
   }
 }

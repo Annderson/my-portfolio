@@ -13,23 +13,23 @@ export function useResumeDownload(props: ResumeDownloadSectionProps) {
   const layoutOptions = [
     {
       value: 'modern',
-      title: props.labels.modernLayout,
-      description: props.labels.modernLayoutDescription,
+      title: props.profile.resume.modernLayout,
+      description: props.profile.resume.modernLayoutDescription,
     },
     {
       value: 'classic',
-      title: props.labels.classicLayout,
-      description: props.labels.classicLayoutDescription,
+      title: props.profile.resume.classicLayout,
+      description: props.profile.resume.classicLayoutDescription,
     },
     {
       value: 'ats',
-      title: props.labels.atsLayout,
-      description: props.labels.atsLayoutDescription,
+      title: props.profile.resume.atsLayout,
+      description: props.profile.resume.atsLayoutDescription,
     },
     {
       value: 'combined',
-      title: props.labels.combinedLayout,
-      description: props.labels.combinedLayoutDescription,
+      title: props.profile.resume.combinedLayout,
+      description: props.profile.resume.combinedLayoutDescription,
     },
   ] as const;
 

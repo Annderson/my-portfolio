@@ -13,6 +13,8 @@ const resumeData: ResumePdfDocumentProps = {
     role: 'Desenvolvedor Full Stack',
     contacts: [],
     stack: { whatWork: '', mayStack: '', technologiesAndTools: '' },
+    resume: translations.pt.resume,
+    education: translations.pt.education,
   },
   experiences: {
     ...translations.pt.experiences,
@@ -34,8 +36,6 @@ const resumeData: ResumePdfDocumentProps = {
     subtitle: '',
     channels: [],
   },
-  labels: translations.pt.resume,
-  education: translations.pt.education,
   technologies: [
     { name: 'React', level: 'high' },
     { name: 'TypeScript', level: 'high' },

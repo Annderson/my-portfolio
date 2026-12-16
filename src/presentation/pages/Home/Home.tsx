@@ -5,7 +5,7 @@ import * as S from './Home.styles';
 import { useHome } from './Home.hook';
 
 const Home = () => {
-  const { language, profile, localesExperiences, localesContact, resumeLabels, education } = useHome();
+  const { language, profile, localesExperiences, localesContact } = useHome();
 
   return (
     <S.Root>
@@ -13,15 +13,13 @@ const Home = () => {
       <TechStackMarquee />
       <TechStack stack={profile.stack} />
       <TechStackMarquee />
-      <EducationSection education={education} />
+      <EducationSection profile={profile} />
       <ResumeDownloadSection
         profile={profile}
         experiences={localesExperiences}
         contact={localesContact}
-        labels={resumeLabels}
         language={language}
         technologies={stacks.map(({ name, level }) => ({ name, level }))}
-        education={education}
       />
     </S.Root>
   );

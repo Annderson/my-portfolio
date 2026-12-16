@@ -9,10 +9,9 @@ export function ResumePdfDocument({
   profile,
   experiences,
   contact,
-  labels,
   technologies,
-  education,
 }: ResumePdfDocumentProps) {
+  const { resume: labels, education } = profile;
   const isClassic = layout === 'classic';
   const isATS = layout === 'ats';
   const isCombined = layout === 'combined';
