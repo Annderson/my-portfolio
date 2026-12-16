@@ -22,17 +22,7 @@ export class StaticProfileRepository implements ProfileRepository {
           id: 'linkedin',
           label: 'LinkedIn',
           url: 'https://www.linkedin.com/in/anderson-r-lima',
-        },
-        {
-          id: 'email',
-          label: 'E-mail',
-          url: 'mailto:anderson.rl.tr@gmail.com',
-        },
-        {
-          id: 'portfolio',
-          label: translation.contact.portfolio,
-          url: 'https://anderson-r-limadev.vercel.app/',
-        },
+        }
       ],
       stack: translation.home.stack,
       resume: translation.resume,
