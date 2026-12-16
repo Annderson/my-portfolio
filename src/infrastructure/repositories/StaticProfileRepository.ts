@@ -28,6 +28,11 @@ export class StaticProfileRepository implements ProfileRepository {
           label: 'E-mail',
           url: 'mailto:anderson.rl.tr@gmail.com',
         },
+        {
+          id: 'portfolio',
+          label: translation.contact.portfolio,
+          url: 'https://anderson-r-limadev.vercel.app/',
+        },
       ],
       stack: translation.home.stack,
       resume: translation.resume,

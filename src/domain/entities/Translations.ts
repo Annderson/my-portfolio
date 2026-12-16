@@ -30,6 +30,7 @@ export interface ContactPage {
   whatsapp: string;
   linkedin: string;
   github: string;
+  portfolio: string;
 }
 
 export interface Translations {

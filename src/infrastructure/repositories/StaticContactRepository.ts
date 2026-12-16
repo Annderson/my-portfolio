@@ -24,6 +24,11 @@ const contactChannels: Omit<ContactChannel, 'label'>[] = [
     url: 'https://github.com/Annderson',
     value: 'https://github.com/Annderson',
   },
+  {
+    id: 'portfolio',
+    url: 'https://anderson-r-limadev.vercel.app/',
+    value: 'https://anderson-r-limadev.vercel.app/',
+  },
 ];
 
 export class StaticContactRepository implements ContactRepository {
@@ -34,6 +39,7 @@ export class StaticContactRepository implements ContactRepository {
       whatsapp: contactLocale.whatsapp,
       linkedin: contactLocale.linkedin,
       github: contactLocale.github,
+      portfolio: contactLocale.portfolio,
     };
 
     return {

@@ -3,21 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 interface UseRevealOnScrollOptions {
   threshold?: number | number[];
   rootMargin?: string;
-  /**
-   * - `once`: dispara na primeira entrada e desconecta o observer.
-   * - `enter`: marca `isVisible` como true ao entrar e false ao sair,
-   *   permitindo que o elemento seja re-animado ao voltar para a tela.
-   */
   mode?: 'once' | 'enter';
 }
 
-/**
- * Observa um elemento e sinaliza quando ele entra (ou sai) da viewport.
- *
- * Os padrões são deliberadamente frouxos: o alvo costuma ser um container
- * bem mais alto que a viewport, então exigir uma fração grande dele visível
- * nunca dispararia.
- */
 export function useRevealOnScroll<T extends HTMLElement = HTMLDivElement>({
   threshold = 0,
   rootMargin = '0px 0px -10% 0px',

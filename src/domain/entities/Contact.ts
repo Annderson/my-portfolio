@@ -1,4 +1,4 @@
-export type ContactChannelId = 'email' | 'whatsapp' | 'linkedin' | 'github';
+export type ContactChannelId = 'email' | 'whatsapp' | 'linkedin' | 'github' | 'portfolio';
 
 export interface ContactChannel {
   id: ContactChannelId;

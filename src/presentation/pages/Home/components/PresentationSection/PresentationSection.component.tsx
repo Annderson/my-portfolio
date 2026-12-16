@@ -1,4 +1,5 @@
 import { TfiLinkedin } from 'react-icons/tfi';
+import { FaGlobe } from 'react-icons/fa';
 import { VscGithub, VscMail } from 'react-icons/vsc';
 import { Scene3D } from '@/presentation/components';
 
@@ -9,6 +10,7 @@ const IconComponentMap: Record<string, React.ReactNode> = {
   github: <VscGithub size={32} />,
   linkedin: <TfiLinkedin size={32} />,
   email: <VscMail size={32} />,
+  portfolio: <FaGlobe size={28} />,
 };
 
 export const PresentationSection = ({ profile }: PresentationSectionProps) => {
@@ -24,7 +26,7 @@ export const PresentationSection = ({ profile }: PresentationSectionProps) => {
 
         <S.LinkIconContainer>
           {profile.contacts.map((contact) => (
-            <S.LinkIcon key={contact.id} href={contact.url} target="_blank">
+            <S.LinkIcon key={contact.id} href={contact.url} target="_blank" aria-label={contact.label}>
               {IconComponentMap[contact.id]}
             </S.LinkIcon>
           ))}

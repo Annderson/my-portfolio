@@ -8,6 +8,7 @@ export const localeContact = {
     whatsapp: 'Celular/WhatsApp',
     linkedin: 'LinkedIn',
     github: 'GitHub',
+    portfolio: 'Portfólio',
   },
   en: {
     title: 'Let\'s talk?',
@@ -16,5 +17,6 @@ export const localeContact = {
     whatsapp: 'Phone/WhatsApp',
     linkedin: 'LinkedIn',
     github: 'GitHub',
+    portfolio: 'Portfolio',
   },
 } satisfies Record<string, ContactPage>;
