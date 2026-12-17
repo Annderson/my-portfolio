@@ -32,10 +32,12 @@ export const Section = styled.section`
 
   @media (max-width: 480px) {
     margin-top: 48px;
+    margin-bottom: 80px;
   }
 
-   @media (max-width: 390px) {
+  @media (max-width: 390px) {
     margin-top: 150px;
+    margin-bottom: 100px;
   }
 `;
 
