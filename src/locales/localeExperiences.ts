@@ -15,7 +15,7 @@ export const localeExperiences = {
         highlights: [
           {
             description: 'Atuei como Desenvolvedor Fullstack para um cliente, uma grande empresa do setor de bebidas no Brasil, com milhões de clientes. Trabalhei no desenvolvimento mobile com React Native (principalmente), na web com React e no backend com NestJS, sendo responsável pela criação de novas funcionalidades, pela refatoração de componentes legados e pela evolução da estrutura de layout. Implementação de testes unitários que garantem estabilidade e qualidade do código, reduzindo riscos de regressão e aumentando a confiabilidade das entregas.',
-            impact: 'A atuação fullstack acelera a transformação digital do processo de pedidos de bebidas, reduzindo atritos operacionais e ampliando a autonomia dos lojistas, enquanto a melhoria contínua de performance e usabilidade fortalece a fidelização dos clientes varejistas e impulsiona o volume de pedidos. Para os usuários, a experiência se torna mais fluida, segura e intuitiva, com pagamento pelo app ou na entrega, o que reduz o tempo gasto nas compras.',
+            impact: 'O trabalho fullstack ajudou a destravar o processo de pedidos, cadastro, promoções e histórico de pedidos, reduzindo atritos operacionais. A melhoria contínua de performance, estrutura e usabilidade contribuiu para uma melhor estrutura de mapeamento de erros, divisão de responsabilidades e organização do código no backend. Na prática, a experiência ficou mais fluida, segura e intuitiva, reduzindo o tempo gasto nas compras e trazendo mais segurança ao pagamento pelo app ou na entrega.',
             technologies: [
               'React Native',
               'React',
@@ -26,12 +26,13 @@ export const localeExperiences = {
               'JavaScript',
               'Jest',
               'React Testing Library',
+              'Azure Active Directory',
               'Git',
             ],
           },
           {
-            description: 'Atuei no desenvolvimento de um aplicativo multiplataforma para compra de passagens de trem, voltado a um cliente que é uma grande empresa do setor de mineração e controla ferrovias no Brasil. Fui responsável pela implementação de funcionalidades principais em React e React Native, pela autenticação via Azure Active Directory (AAD) e pela criação de testes unitários com o Jest. Atuei de forma integrada com equipes de backend e design para garantir uma experiência escalável e centrada no usuário.',
-            impact: 'O aplicativo moderniza a jornada de compra de passagens ferroviárias, ampliando o alcance dos serviços do cliente e reduzindo custos de manutenção com a arquitetura multiplataforma, enquanto a autenticação via AAD reforça segurança e confiabilidade. Para os passageiros, a experiência se torna mais ágil, segura e intuitiva, com acesso facilitado em diferentes dispositivos.',
+            description: 'Atuei no desenvolvimento de um aplicativo multiplataforma para compra de passagens de trem, voltado a um cliente que é uma grande empresa do setor de mineração e controla ferrovias no Brasil. Fui responsável pela implementação das principais funcionalidades em React e React Native, pela autenticação via Azure Active Directory (AAD) e pela criação de testes unitários com Jest.',
+            impact: 'O aplicativo modernizou a jornada de compra de passagens ferroviárias para clientes internos, externos e vendedores. A autenticação via AAD reforçou a segurança e a confiabilidade do acesso. Para os passageiros, a experiência ficou mais ágil, segura e intuitiva, com acesso facilitado em diferentes dispositivos.',
             technologies: [
               'React',
               'React Native',
@@ -46,7 +47,7 @@ export const localeExperiences = {
           },
           {
             description: 'Atuei como líder e desenvolvedor da equipe de desenvolvimento frontend no desenvolvimento de uma aplicação web para agendamento de visitas presenciais em agências físicas, para um cliente que é uma instituição financeira de crédito com milhões de usuários. Fui responsável pela construção da interface utilizando React e Vite, garantindo desempenho e acessibilidade, além de realizar testes unitários com Vitest em um ambiente ágil com equipes multidisciplinares.',
-            impact: 'A liderança frontend impulsionou a eficiência do atendimento nas agências, digitalizando o agendamento de visitas e reduzindo filas, além de acelerar entregas e elevar a qualidade técnica do produto. Para os usuários, a experiência se torna mais ágil, acessível e intuitiva, com menos tempo de espera e maior previsibilidade no atendimento.',
+            impact: 'A liderança frontend ajudou a organizar o projeto, estabelecendo um padrão de implementação e reduzindo desalinhamentos. O trabalho também acelerou as entregas e elevou a qualidade técnica do produto. Para os usuários, a experiência ficou mais ágil, acessível e intuitiva, com menos tempo de espera e mais previsibilidade das datas disponíveis.',
             technologies: [
               'React',
               'Vite',
@@ -68,7 +69,7 @@ export const localeExperiences = {
         highlights: [
           {
             description: 'Atuei como Desenvolvedor Frontend com JavaScript (Next e React) na manutenção de sistemas legados e na construção de novos sistemas para um cliente da área de seguros (auto, saúde e vida), cuja aplicação atendia usuários da América do Sul. Contribui na evolução e sustentação das aplicações, garantindo a continuidade dos serviços e modernização gradual das plataformas. Realizei testes unitários com Jest e React Testing Library, assegurando qualidade e estabilidade das entregas em um ambiente ágil.',
-            impact: 'A atuação na modernização de sistemas legados e construção de novas soluções elevou a qualidade técnica das plataformas do cliente, reduzindo riscos operacionais e garantindo continuidade dos serviços. Para os usuários da América do Sul, a experiência se torna mais estável, segura e confiável no acesso aos serviços de seguros.',
+            impact: 'A modernização dos sistemas legados e a construção de novas soluções melhoraram a qualidade técnica das plataformas do cliente com padrões de projeto e princípios SOLID. Para os usuários da América do Sul, isso se traduziu em acesso mais estável, seguro e confiável aos serviços de seguros.',
             technologies: [
               'JavaScript',
               'TypeScript',
@@ -81,7 +82,7 @@ export const localeExperiences = {
           },
           {
             description: 'Atuei como Desenvolvedor Frontend com JavaScript (React e React Native), com integração de APIs, desenvolvimento de validações e melhorias de segurança do usuário, incluindo proteção de dados, prevenção de fraudes e orientações sobre ações suspeitas na conta. Também atuei pontualmente no backend, na criação de microsserviços e consumidores de filas. O projeto é da área comercial, com um aplicativo que recebe milhões de acessos diários, onde usuários anunciam produtos para venda, compram e pesquisam itens de seu interesse.',
-            impact: 'As melhorias de segurança e validações reduziram riscos de fraude e fortaleceram a proteção dos dados dos usuários em uma plataforma de grande escala, enquanto a atuação fullstack contribuiu para a escalabilidade e resiliência do sistema. Para os usuários, a experiência se torna mais segura e confiável ao anunciar e comprar produtos, com maior proteção da conta e das transações em um ambiente de milhões de acessos diários.',
+            impact: 'As melhorias de segurança e validações ajudaram a reduzir riscos de fraude e a proteger os dados dos usuários em uma plataforma de grande escala. A atuação fullstack também contribuiu para levantar dados e analisar possíveis fraudes. Na prática, quem anuncia ou compra produtos passou a contar com mais proteção da conta e das transações em um ambiente com milhões de acessos diários.',
             technologies: [
               'JavaScript',
               'React',
@@ -106,7 +107,7 @@ export const localeExperiences = {
         highlights: [
           {
             description: 'Atuei como Desenvolvedor Frontend com JavaScript (React) em um projeto de contratação de plano de saúde que possuía duas aplicações: uma legada com GraphQL e outra com Redux, que substituiria a aplicação legada. Contribui no desenvolvimento da nova interface e na migração gradual da plataforma, trabalhando em sprints dinâmicas de uma semana. Utilizamos JavaScript, TypeScript, React, Redux, GraphQL e Node.',
-            impact: 'A construção da nova aplicação em Redux viabilizou a substituição gradual do sistema legado, modernizando a plataforma de contratação de planos de saúde e reduzindo riscos técnicos durante a transição. Para os usuários, a experiência se torna mais moderna, estável e intuitiva no processo de contratação do plano de saúde.',
+            impact: 'A nova aplicação em Redux foi construída para permitir a substituição incremental do sistema legado, reduzindo o risco técnico de uma troca abrupta. Na prática, o processo de contratação passou a rodar sobre uma interface mais moderna, estável e intuitiva, sem interrupção do serviço.',
             technologies: [
               'JavaScript',
               'TypeScript',
@@ -127,7 +128,7 @@ export const localeExperiences = {
         highlights: [
           {
             description: 'Atuei como desenvolvedor frontend com JavaScript (React e React Native) na manutenção de projetos legados, no desenvolvimento de novos projetos e na definição de arquitetura e estrutura de projetos futuros com Micro-Frontends. O cliente era do setor de crédito financeiro e estava em processo de migração para se tornar um banco digital. A metodologia era inicialmente Kanban, em transição para desenvolvimento ágil.',
-            impact: 'A atuação na arquitetura de Micro-Frontends e na estruturação de novos projetos apoiou a transição do cliente para o modelo de banco digital, modernizando a base tecnológica e preparando a plataforma para escalar com mais autonomia entre equipes. Para os usuários, a experiência se torna mais moderna, estável e integrada na jornada de serviços financeiros digitais.',
+            impact: 'A arquitetura de Micro-Frontends com Single SPA e a estruturação dos novos projetos ajudaram a definir padrões e acelerar a criação de novos módulos, com menor acoplamento entre eles. Na prática, a jornada de serviços financeiros digitais ficou mais moderna, estável e integrada.',
             technologies: [
               'React',
               'React Native',
@@ -138,7 +139,7 @@ export const localeExperiences = {
           },
           {
             description: 'Atuei como Desenvolvedor Frontend com Angular 6/7 na manutenção e no desenvolvimento de novas funcionalidades de uma aplicação legada, além da atualização da versão do Angular de 6 para 7. O cliente atua na área de negociação de dívidas de consumidores no Brasil.',
-            impact: 'A atualização do Angular e a evolução da aplicação legada modernizaram a plataforma de negociação de dívidas, reduzindo riscos técnicos e garantindo a continuidade e a evolução do serviço. Para os consumidores, a experiência se torna mais estável, segura e eficiente na negociação de suas dívidas.',
+            impact: 'A atualização do Angular de 6 para 7 e a criação da funcionalidade de negociação de dívidas modernizaram a plataforma, reduziram riscos técnicos e ajudaram a garantir a continuidade do serviço.',
             technologies: ['Angular', 'JavaScript', 'TypeScript'],
           },
         ],
@@ -152,7 +153,7 @@ export const localeExperiences = {
         highlights: [
           {
             description: 'Atuei como Desenvolvedor Mobile com React Native em um aplicativo fitness para um cliente internacional dos EUA, disponível para Android e iOS, com vídeos de instrução de exercícios. Contribui para o desenvolvimento das funcionalidades do aplicativo e para a integração com a API via GraphQL, seguindo metodologia ágil e com foco em qualidade de código e estrutura de projeto.',
-            impact: 'O aplicativo entregou uma experiência mobile multiplataforma para usuários dos EUA, ampliando o alcance do produto do cliente e viabilizando o acesso a conteúdos de exercícios em vídeo diretamente no celular. Para os usuários, a experiência se torna mais prática, fluida e acessível para acompanhar treinos e instruções de exercícios em qualquer lugar.',
+            impact: 'O aplicativo ampliou o acesso de usuários dos EUA a conteúdos de exercícios em vídeo pelo celular. Na prática, o usuário podia retomar um treino pausado e acompanhar instruções de exercícios em qualquer lugar.',
             technologies: [
               'React Native',
               'GraphQL',
@@ -161,13 +162,13 @@ export const localeExperiences = {
             ],
           },
           {
-            description: 'Atuei como Desenvolvedor Frontend com React em um aplicativo de e-commerce que rodava em uma Smart Touch Screen TV, permitindo que clientes interagissem com a aplicação nas lojas físicas do cliente. O projeto foi desenvolvido em conjunto com uma empresa de design.',
-            impact: 'O aplicativo transformou a experiência de compra na loja física, levando o e-commerce para uma tela interativa e ampliando as formas de interação dos clientes com os produtos. Para os usuários, a experiência se torna mais imersiva, intuitiva e moderna ao explorar e comprar produtos diretamente na Smart TV.',
+            description: 'Atuei como Desenvolvedor Frontend com React em um aplicativo de e-commerce para Smart Touch Screen TV, permitindo que clientes interagissem com a aplicação em lojas físicas. O app exibia produtos a partir da cor selecionada em uma paleta e contava com otimização de imagens para melhorar o desempenho. O projeto foi desenvolvido em conjunto com uma empresa de design.',
+            impact: 'O aplicativo levou o e-commerce para uma tela interativa na loja física. A busca por cor e a otimização de imagens tornaram a navegação mais rápida e eficiente. Na prática, o cliente passou a explorar e comprar produtos diretamente na Smart TV.',
             technologies: ['React', 'JavaScript', 'TypeScript'],
           },
           {
             description: 'Atuei como Desenvolvedor Fullstack com React, React Native e Python, no desenvolvimento de funcionalidades de listagem, registro e configuração de dispositivos, incluindo níveis de acesso para diferentes tipos de usuários. Na aplicação mobile, contribui para o desenvolvimento com React Native no registro e na listagem da configuração de fechaduras inteligentes, que podiam ser abertas por senhas registradas no app ou por comando via Bluetooth.',
-            impact: 'A solução integrou web e mobile para o gerenciamento de dispositivos e fechaduras inteligentes, ampliando o controle e a segurança no acesso aos ambientes e modernizando a operação dos usuários. Para os usuários, a experiência se torna mais prática, segura e conectada, permitindo configurar dispositivos e abrir fechaduras por senha ou Bluetooth diretamente pelo aplicativo.',
+            impact: 'A solução integrou web e mobile no gerenciamento de dispositivos e fechaduras inteligentes, ampliando o controle e a segurança de acesso. Na prática, o usuário podia configurar dispositivos e abrir fechaduras por senha ou Bluetooth diretamente pelo aplicativo.',
             technologies: [
               'React',
               'React Native',
@@ -233,7 +234,7 @@ export const localeExperiences = {
         highlights: [
           {
             description: 'I worked as a Fullstack Developer for a client, a major beverage company in Brazil with millions of customers. I worked on mobile development with React Native (mainly), on the web with React, and on the backend with NestJS, being responsible for creating new features, refactoring legacy components, and evolving the layout structure. I implemented unit tests that ensure code stability and quality, reducing regression risks and increasing delivery reliability.',
-            impact: 'The fullstack work accelerates the digital transformation of the beverage ordering process, reducing operational friction and increasing retailers\' autonomy, while continuous performance and usability improvements strengthen retailer loyalty and boost order volume. For users, the experience becomes more fluid, secure, and intuitive, with payment through the app or on delivery, reducing time spent shopping.',
+            impact: 'The fullstack work helped unblock ordering, registration, promotions, and order history, reducing operational friction. Continuous improvements to performance, structure, and usability strengthened error mapping, separation of responsibilities, and backend code organization. In practice, shopping became smoother, safer, and more intuitive, while making payments through the app or on delivery more secure.',
             technologies: [
               'React Native',
               'React',
@@ -249,8 +250,8 @@ export const localeExperiences = {
             ],
           },
           {
-            description: 'I worked on a cross-platform app for buying train tickets for a client that is a major company in the mining sector and operates railways in Brazil. I was responsible for implementing core features in React and React Native, for authentication via Azure Active Directory (AAD), and for writing unit tests with Jest. I worked closely with backend and design teams to ensure a scalable, user-centered experience.',
-            impact: 'The app modernizes the train ticket purchase journey, expanding the reach of the client\'s services and reducing maintenance costs through the cross-platform architecture, while AAD authentication strengthens security and reliability. For passengers, the experience becomes more agile, secure, and intuitive, with easier access across different devices.',
+            description: 'I worked on a cross-platform train ticket purchasing app for a major mining company that operates railways in Brazil. I implemented core features in React and React Native, authentication with Azure Active Directory (AAD), and unit tests with Jest.',
+            impact: 'The app modernized ticket purchases for internal and external customers and sales representatives. AAD authentication strengthened access security and reliability. Passengers gained a faster, safer, and more intuitive experience across devices.',
             technologies: [
               'React',
               'React Native',
@@ -265,7 +266,7 @@ export const localeExperiences = {
           },
           {
             description: 'I led and developed the frontend development team on a web application for scheduling in-person visits at physical branches, for a client that is a credit financial institution with millions of users. I was responsible for building the interface using React and Vite, ensuring performance and accessibility, and for writing unit tests with Vitest in an agile environment with multidisciplinary teams.',
-            impact: 'Frontend leadership boosted branch service efficiency by digitalizing visit scheduling and reducing queues, while also accelerating deliveries and raising the product\'s technical quality. For users, the experience becomes more agile, accessible, and intuitive, with less waiting time and greater predictability in service.',
+            impact: 'Frontend leadership helped organize the project by setting an implementation standard and reducing misalignment. The work also accelerated deliveries and raised the product\'s technical quality. Users gained a faster, more accessible experience with less waiting and clearer availability of appointment dates.',
             technologies: [
               'React',
               'Vite',
@@ -287,7 +288,7 @@ export const localeExperiences = {
         highlights: [
           {
             description: 'I worked as a Frontend Developer with JavaScript (Next and React) maintaining legacy systems and building new systems for a client in the insurance sector (auto, health, and life), whose application served users across South America. I helped evolve and sustain the applications, ensuring service continuity and gradual modernization of the platforms. I wrote unit tests with Jest and React Testing Library, ensuring delivery quality and stability in an agile environment.',
-            impact: 'The work on modernizing legacy systems and building new solutions raised the technical quality of the client\'s platforms, reducing operational risks and ensuring service continuity. For South American users, the experience becomes more stable, secure, and reliable when accessing insurance services.',
+            impact: 'Modernizing legacy systems and building new solutions improved the technical quality of the client\'s platforms through design patterns and SOLID principles. Users across South America gained more stable, secure, and reliable access to insurance services.',
             technologies: [
               'JavaScript',
               'TypeScript',
@@ -300,7 +301,7 @@ export const localeExperiences = {
           },
           {
             description: 'I worked as a Frontend Developer with JavaScript (React and React Native), integrating APIs, developing validations, and improving user security, including data protection, fraud prevention, and guidance on suspicious account activity. I also occasionally worked on the backend, creating microservices and queue consumers. The project is in the commercial area, with an app that receives millions of daily visits, where users list products for sale, buy, and search for items of interest.',
-            impact: 'The security and validation improvements reduced fraud risks and strengthened user data protection on a large-scale platform, while the fullstack work contributed to the system\'s scalability and resilience. For users, the experience becomes safer and more reliable when listing and buying products, with greater protection of the account and transactions in an environment with millions of daily visits.',
+            impact: 'Security and validation improvements helped reduce fraud risks and better protect user data on a large-scale platform. The fullstack work also supported data gathering for fraud analysis. Sellers and buyers gained stronger account and transaction protection in an environment with millions of daily visits.',
             technologies: [
               'JavaScript',
               'React',
@@ -325,7 +326,7 @@ export const localeExperiences = {
         highlights: [
           {
             description: 'I worked as a Frontend Developer with JavaScript (React) on a health insurance subscription project that had two applications: a legacy one with GraphQL and another with Redux that would replace the legacy application. I contributed to developing the new interface and to the platform\'s gradual migration, working in dynamic one-week sprints. We used JavaScript, TypeScript, React, Redux, GraphQL, and Node.',
-            impact: 'Building the new Redux application enabled the gradual replacement of the legacy system, modernizing the health insurance subscription platform and reducing technical risks during the transition. For users, the experience becomes more modern, stable, and intuitive in the health insurance subscription process.',
+            impact: 'The new Redux application was built to replace the legacy system incrementally, reducing the technical risk of a sudden switch. The enrollment process moved to a more modern, stable, and intuitive interface without interrupting the service.',
             technologies: [
               'JavaScript',
               'TypeScript',
@@ -346,7 +347,7 @@ export const localeExperiences = {
         highlights: [
           {
             description: 'I worked as a frontend developer with JavaScript (React and React Native) maintaining legacy projects, developing new projects, and defining the architecture and structure for future projects with Micro-Frontends. The client was in the financial credit sector and was migrating to become a digital bank. The methodology was initially Kanban, transitioning to agile development.',
-            impact: 'The work on Micro-Frontends architecture and on structuring new projects supported the client\'s transition to a digital bank model, modernizing the technology base and preparing the platform to scale with more autonomy across teams. For users, the experience becomes more modern, stable, and integrated in the digital financial services journey.',
+            impact: 'The Micro-Frontends architecture with Single SPA and the structure of new projects established consistent patterns and sped up the creation of new modules with less coupling. The digital financial services journey became more modern, stable, and integrated.',
             technologies: [
               'React',
               'React Native',
@@ -357,7 +358,7 @@ export const localeExperiences = {
           },
           {
             description: 'I worked as a Frontend Developer with Angular 6/7 maintaining and developing new features for a legacy application, as well as upgrading the Angular version from 6 to 7. The client operates in the consumer debt negotiation area in Brazil.',
-            impact: 'The Angular upgrade and the evolution of the legacy application modernized the debt negotiation platform, reducing technical risks and ensuring the continuity and evolution of the service. For consumers, the experience becomes more stable, secure, and efficient when negotiating their debts.',
+            impact: 'Upgrading Angular from version 6 to 7 and adding a debt negotiation feature modernized the platform, reduced technical risks, and helped ensure service continuity.',
             technologies: ['Angular', 'JavaScript', 'TypeScript'],
           },
         ],
@@ -371,7 +372,7 @@ export const localeExperiences = {
         highlights: [
           {
             description: 'I worked as a Mobile Developer with React Native on a fitness app for an international US client, available for Android and iOS, with exercise instruction videos. I contributed to developing the app\'s features and to integrating with the API via GraphQL, following an agile methodology with a focus on code quality and project structure.',
-            impact: 'The app delivered a cross-platform mobile experience for US users, expanding the reach of the client\'s product and enabling access to exercise video content directly on the phone. For users, the experience becomes more practical, fluid, and accessible for following workouts and exercise instructions anywhere.',
+            impact: 'The app expanded US users\' access to exercise videos on their phones. Users could resume a paused workout and follow exercise instructions from anywhere.',
             technologies: [
               'React Native',
               'GraphQL',
@@ -380,13 +381,13 @@ export const localeExperiences = {
             ],
           },
           {
-            description: 'I worked as a Frontend Developer with React on an e-commerce application that ran on a Smart Touch Screen TV, allowing customers to interact with the application in the client\'s physical stores. The project was developed together with a design company.',
-            impact: 'The application transformed the in-store shopping experience, bringing e-commerce to an interactive screen and expanding the ways customers interact with products. For users, the experience becomes more immersive, intuitive, and modern when exploring and buying products directly on the Smart TV.',
+            description: 'I worked as a Frontend Developer with React on an e-commerce application for Smart Touch Screen TVs, allowing customers to interact with it in physical stores. The app displayed products based on colors selected from a palette and optimized images to improve performance. The project was developed with a design company.',
+            impact: 'The app brought e-commerce to an interactive in-store screen. Color search and image optimization made browsing faster and more efficient. Customers could explore and buy products directly on the Smart TV.',
             technologies: ['React', 'JavaScript', 'TypeScript'],
           },
           {
             description: 'I worked as a Fullstack Developer with React, React Native, and Python, developing features for listing, registering, and configuring devices, including access levels for different types of users. On the mobile application, I contributed with React Native to registering and listing smart lock configurations, which could be unlocked with passwords registered in the app or via Bluetooth.',
-            impact: 'The solution integrated web and mobile for managing devices and smart locks, expanding control and security in access to environments and modernizing user operations. For users, the experience becomes more practical, secure, and connected, allowing them to configure devices and unlock doors by password or Bluetooth directly from the app.',
+            impact: 'The solution connected web and mobile device management with smart locks, improving control and access security. Users could configure devices and unlock doors with a password or Bluetooth directly from the app.',
             technologies: [
               'React',
               'React Native',
