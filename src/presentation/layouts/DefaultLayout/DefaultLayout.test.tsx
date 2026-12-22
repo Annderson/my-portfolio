@@ -9,7 +9,7 @@ describe('DefaultLayout', () => {
     renderWithProviders(<DefaultLayout />);
     expect(screen.getByAltText('Logo')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'HOME' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Toggle language' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Idioma: English' })).toBeInTheDocument();
   });
 
   it('opens the mobile navigation modal from the menu button', () => {

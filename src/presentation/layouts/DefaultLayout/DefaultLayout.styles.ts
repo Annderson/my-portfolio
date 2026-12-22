@@ -74,7 +74,7 @@ export const Header = styled.header`
     height: 64px;
     padding: 0 16px;
 
-    > button[aria-label="Toggle language"] {
+    > div {
       left: 50%;
       position: absolute;
       transform: translateX(-50%);

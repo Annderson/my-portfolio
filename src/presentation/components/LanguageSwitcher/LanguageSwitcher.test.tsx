@@ -5,10 +5,16 @@ import { renderWithProviders } from '@/test/test-utils';
 import { LanguageSwitcher } from './LanguageSwitcher.component';
 
 describe('LanguageSwitcher', () => {
-  it('switches the selected language', async () => {
-    localStorage.setItem('portfolio:language', 'pt');
+  it('switches the selected language from the options list', async () => {
+    localStorage.setItem('portfolio:language', 'en');
     renderWithProviders(<LanguageSwitcher />);
-    fireEvent.click(screen.getByRole('button', { name: 'Toggle language' }));
-    expect(await screen.findByText('PT')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Idioma: English' }));
+    expect(screen.getByRole('listbox', { name: 'Selecionar idioma' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('option', { name: 'Português' }));
+
+    expect(await screen.findByRole('button', { name: 'Idioma: Português' })).toBeInTheDocument();
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 });
