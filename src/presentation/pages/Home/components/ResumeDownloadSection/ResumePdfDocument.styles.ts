@@ -139,7 +139,7 @@ export const stylesPdf = StyleSheet.create({
     textTransform: 'uppercase',
   },
   experience: {
-    marginBottom: 14,
+    marginBottom: 10,
   },
   experienceHeader: {
     marginBottom: 7,
@@ -161,7 +161,7 @@ export const stylesPdf = StyleSheet.create({
     marginTop: 2,
   },
   highlight: {
-    marginBottom: 24,
+    marginBottom: 10,
     paddingLeft: 9,
   },
   description: {

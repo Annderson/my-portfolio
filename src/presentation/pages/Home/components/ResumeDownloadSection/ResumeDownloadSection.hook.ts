@@ -6,7 +6,7 @@ import type {
 } from './ResumeDownloadSection.types';
 
 export function useResumeDownload(props: ResumeDownloadSectionProps) {
-  const [layout, setLayout] = useState<ResumeLayout>('ats');
+  const [layout, setLayout] = useState<ResumeLayout>('classic');
   const [isGenerating, setIsGenerating] = useState(false);
   const [hasError, setHasError] = useState(false);
 

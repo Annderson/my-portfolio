@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Document, Link, Page, Text, View } from '@react-pdf/renderer';
 
 import type { ResumePdfDocumentProps } from './ResumeDownloadSection.types';
@@ -209,8 +210,12 @@ export function ResumePdfDocument({
           {labels.experienceSection}
         </Text>
         {experiences.items.map((item) => (
-          <View key={item.id} style={styles.experience}>
-            <View style={styles.experienceHeader} wrap={false}>
+          <Fragment key={item.id}>
+            <View
+              style={[styles.experience, styles.experienceHeader]}
+              wrap={false}
+              minPresenceAhead={48}
+            >
               <Text
                 style={
                   isClassic
@@ -229,7 +234,13 @@ export function ResumePdfDocument({
             {item.highlights.map((highlight, index) => (
               <View
                 key={`${item.id}-highlight-${index}`}
-                style={styles.highlight}
+                style={[
+                  styles.highlight,
+                  index === item.highlights.length - 1
+                    ? styles.experience
+                    : undefined,
+                ]}
+                wrap
               >
                 <Text style={styles.description}>
                   • {highlight.description}
@@ -256,12 +267,18 @@ export function ResumePdfDocument({
                 </Text>
               </View>
             ))}
-          </View>
+          </Fragment>
         ))}
-        <View style={styles.educationSection}>
-          <Text style={isClassic ? [styles.sectionTitle, styles.classicSectionTitle]
-            : isATS ? [styles.sectionTitle, styles.atsSectionTitle]
-              : styles.sectionTitle}>
+        <View style={styles.educationSection} wrap={false}>
+          <Text
+            style={
+              isClassic
+                ? [styles.sectionTitle, styles.classicSectionTitle]
+                : isATS
+                  ? [styles.sectionTitle, styles.atsSectionTitle]
+                  : styles.sectionTitle
+            }
+          >
             {education.title}
           </Text>
           <Text style={isATS ? [styles.educationUniversity, styles.atsEducationUniversity] : styles.educationUniversity}>

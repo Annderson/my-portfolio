@@ -1,9 +1,16 @@
-import { isValidElement, type ReactNode } from 'react';
+import { isValidElement, type ReactElement, type ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
+import { View } from '@react-pdf/renderer';
 
 import { translations } from '@/infrastructure/i18n/translations';
 import { ResumePdfDocument } from './ResumePdfDocument';
 import type { ResumePdfDocumentProps } from './ResumeDownloadSection.types';
+
+interface DocumentElementProps {
+  children?: ReactNode;
+  minPresenceAhead?: number;
+  wrap?: boolean;
+}
 
 const resumeData: ResumePdfDocumentProps = {
   language: 'pt',
@@ -50,6 +57,23 @@ function getDocumentText(node: ReactNode): string {
   return '';
 }
 
+function findElement(
+  node: ReactNode,
+  predicate: (element: ReactElement<DocumentElementProps>) => boolean,
+): ReactElement<DocumentElementProps> | undefined {
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const match = findElement(child, predicate);
+      if (match) return match;
+    }
+    return undefined;
+  }
+
+  if (!isValidElement<DocumentElementProps>(node)) return undefined;
+  if (predicate(node)) return node;
+  return findElement(node.props.children, predicate);
+}
+
 describe('ResumePdfDocument', () => {
   it.each(['modern', 'classic', 'ats', 'combined'] as const)(
     'includes the TechStack technologies in the %s layout',
@@ -64,4 +88,44 @@ describe('ResumePdfDocument', () => {
       expect(text).toContain('Reduced the time users spent on a common task.');
     },
   );
+
+  it('sets pagination constraints for the combined experience and education sections', () => {
+    const document = ResumePdfDocument({ ...resumeData, layout: 'combined' });
+    const experienceHeader = findElement(
+      document.props.children,
+      (element) =>
+        element.type === View &&
+        element.props.wrap === false &&
+        getDocumentText(element.props.children).includes('Example Co'),
+    );
+    const experienceHighlight = findElement(
+      document.props.children,
+      (element) =>
+        element.type === View &&
+        element.props.wrap === true &&
+        getDocumentText(element.props.children).includes(
+          'Built a product feature.',
+        ),
+    );
+    const educationSection = findElement(
+      document.props.children,
+      (element) =>
+        element.type === View &&
+        element.props.wrap === false &&
+        getDocumentText(element.props.children).includes(
+          translations.pt.education.title,
+        ),
+    );
+
+    expect(experienceHeader?.props.minPresenceAhead).toBe(48);
+    expect(experienceHighlight).toBeDefined();
+    expect(educationSection).toBeDefined();
+    expect(educationSection?.props.wrap).toBe(false);
+
+    const sectionText = getDocumentText(educationSection?.props.children);
+    expect(sectionText).toContain(translations.pt.education.title);
+    expect(sectionText).toContain(translations.pt.education.university);
+    expect(sectionText).toContain(translations.pt.education.degree);
+    expect(sectionText).toContain(translations.pt.education.completion);
+  });
 });

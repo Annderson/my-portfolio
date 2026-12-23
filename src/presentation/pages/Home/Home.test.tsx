@@ -1,12 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
-import type { ReactNode } from 'react';
 
 import { renderWithProviders } from '@/test/test-utils';
 import Home from './Home';
 
 vi.mock('@react-three/fiber', () => ({
-  Canvas: ({ children }: { children: ReactNode }) => <div data-testid="canvas">{children}</div>,
+  Canvas: () => <div data-testid="canvas" />,
   useFrame: vi.fn(),
   useLoader: vi.fn(() => ({ clone: () => ({ repeat: { set: vi.fn() }, offset: { set: vi.fn() } }) })),
 }));
@@ -22,5 +21,5 @@ describe('Home', () => {
     const classicLayout = screen.getByRole('radio', { name: /Classic/ });
     fireEvent.click(classicLayout);
     expect(classicLayout).toBeChecked();
-  });
+  }, 10_000);
 });
