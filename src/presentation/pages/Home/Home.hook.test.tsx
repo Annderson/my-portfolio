@@ -12,10 +12,14 @@ describe('useHome', () => {
     const portugueseRole = result.current.home.profile.role;
 
     expect(result.current.home.language).toBe('pt');
+    expect(result.current.home.profile.presentation.welcome).toBe('Olá, seja bem-vindo!');
+    expect(result.current.home.profile.softSkills.items).toHaveLength(6);
     expect(result.current.home.localesExperiences.items.length).toBeGreaterThan(0);
     act(() => result.current.language.setLanguage('en'));
 
     expect(result.current.home.language).toBe('en');
     expect(result.current.home.profile.role).not.toBe(portugueseRole);
+    expect(result.current.home.profile.presentation.welcome).toBe('Hello, welcome!');
+    expect(result.current.home.profile.softSkills.items[1]?.title).toBe('Logical thinking');
   });
 });

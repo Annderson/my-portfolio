@@ -1,21 +1,18 @@
 import type { ExperienceItem } from './Experience';
 import type { NavId } from './Nav';
-import type { EducationInformation, ResumeLabels, Stack } from './Profile';
+import type {
+  EducationInformation,
+  ProfilePresentation,
+  ProfileSoftSkills,
+  ResumeLabels,
+  Stack,
+} from './Profile';
 
-export interface Home {
+export interface ProfileTranslation {
   role: string;
-  presentation: {
-    welcome: string;
-    introduction: string;
-  };
+  presentation: ProfilePresentation;
   stack: Stack;
-  softSkills: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    aboutLabel: string;
-    items: { title: string; description: string }[];
-  };
+  softSkills: ProfileSoftSkills;
 }
 
 export interface About {
@@ -46,7 +43,7 @@ export interface ContactPage {
 
 export interface Translations {
   common: Common;
-  home: Home;
+  profile: ProfileTranslation;
   about: About;
   experiences: Experiences;
   contact: ContactPage;

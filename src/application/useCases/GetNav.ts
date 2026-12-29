@@ -1,14 +1,10 @@
-
-import type { NavItem } from '@/domain/entities/Nav';
-
-export interface NavRepository {
-  get(): NavItem[];
-}
+import type { NavRepository } from '@/application/ports/NavRepository';
+import type { Language } from './GetProfile';
 
 export class GetNavItems {
   constructor(private readonly repository: NavRepository) {}
 
-  execute(): NavItem[] {
-    return this.repository.get();
+  execute(language: Language) {
+    return this.repository.get(language);
   }
 }

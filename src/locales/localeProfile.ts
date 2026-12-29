@@ -1,6 +1,6 @@
-import type { Home } from '@/domain/entities/Translations';
+import type { ProfileTranslation } from '@/domain/entities/Translations';
 
-export const localeHome = {
+export const localeProfile = {
   pt: {
     role: 'Desenvolvedor Full Stack Sênior',
     presentation: {
@@ -55,4 +55,4 @@ export const localeHome = {
       ],
     },
   },
-} satisfies Record<string, Home>;
+} satisfies Record<string, ProfileTranslation>;

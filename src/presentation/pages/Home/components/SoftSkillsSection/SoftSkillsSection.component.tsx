@@ -1,9 +1,9 @@
-import type { Home } from '@/domain/entities/Translations';
+import type { ProfileSoftSkills } from '@/domain/entities/Profile';
 
 import * as S from './SoftSkillsSection.styles';
 
 interface SoftSkillsSectionProps {
-  content: Home['softSkills'];
+  content: ProfileSoftSkills;
 }
 
 export function SoftSkillsSection({ content }: SoftSkillsSectionProps) {

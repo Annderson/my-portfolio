@@ -10,4 +10,5 @@ export type NavId = 'home' | 'contact' | 'about' | 'experiences';
 export interface NavItem {
   id: NavId;
   path: string;
+  label: string;
 }

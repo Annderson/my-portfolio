@@ -7,7 +7,7 @@ import {
   localeContact,
   localeExperiences,
   localeEducation,
-  localeHome,
+  localeProfile,
   localeNav,
   localeResume,
 } from '@/locales';
@@ -15,7 +15,7 @@ import {
 export const translations: Record<Language, Translations> = {
   pt: {
     common: localeCommon.pt,
-    home: localeHome.pt,
+    profile: localeProfile.pt,
     about: localeAbout.pt,
     experiences: localeExperiences.pt,
     contact: localeContact.pt,
@@ -25,7 +25,7 @@ export const translations: Record<Language, Translations> = {
   },
   en: {
     common: localeCommon.en,
-    home: localeHome.en,
+    profile: localeProfile.en,
     about: localeAbout.en,
     experiences: localeExperiences.en,
     contact: localeContact.en,

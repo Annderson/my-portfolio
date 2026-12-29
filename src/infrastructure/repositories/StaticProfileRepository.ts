@@ -11,7 +11,9 @@ export class StaticProfileRepository implements ProfileRepository {
 
     return {
       name: 'Anderson Lima',
-      role: translation.home.role,
+      role: translation.profile.role,
+      presentation: translation.profile.presentation,
+      softSkills: translation.profile.softSkills,
       contacts: [
         {
           id: 'github',
@@ -24,7 +26,7 @@ export class StaticProfileRepository implements ProfileRepository {
           url: 'https://www.linkedin.com/in/anderson-r-lima',
         }
       ],
-      stack: translation.home.stack,
+      stack: translation.profile.stack,
       resume: translation.resume,
       education: translation.education,
     };

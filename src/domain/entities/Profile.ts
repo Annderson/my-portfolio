@@ -10,6 +10,24 @@ export interface Stack {
   technologiesAndTools: string;
 }
 
+export interface ProfilePresentation {
+  welcome: string;
+  introduction: string;
+}
+
+export interface SoftSkill {
+  title: string;
+  description: string;
+}
+
+export interface ProfileSoftSkills {
+  eyebrow: string;
+  title: string;
+  description: string;
+  aboutLabel: string;
+  items: SoftSkill[];
+}
+
 export interface EducationInformation {
   title: string;
   university: string;
@@ -45,6 +63,8 @@ export interface ResumeLabels {
 export interface Profile {
   name: string;
   role: string;
+  presentation: ProfilePresentation;
+  softSkills: ProfileSoftSkills;
   contacts: Contact[];
   stack: Stack;
   resume: ResumeLabels;

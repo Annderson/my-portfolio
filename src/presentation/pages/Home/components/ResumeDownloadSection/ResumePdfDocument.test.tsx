@@ -18,6 +18,8 @@ const resumeData: ResumePdfDocumentProps = {
   profile: {
     name: 'Anderson Lima',
     role: 'Desenvolvedor Full Stack',
+    presentation: translations.pt.profile.presentation,
+    softSkills: translations.pt.profile.softSkills,
     contacts: [],
     stack: { whatWork: '', mayStack: '', technologiesAndTools: '' },
     resume: translations.pt.resume,

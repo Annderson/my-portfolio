@@ -17,6 +17,11 @@ vi.mock('@react-three/drei', () => ({ Stars: () => null, useCursor: vi.fn() }));
 const profile: Profile = {
   name: 'Test User',
   role: 'Frontend Developer',
+  presentation: { welcome: 'Hello', introduction: 'Intro' },
+  softSkills: {
+    eyebrow: 'Beyond tech', title: 'Soft Skills', description: 'People skills', aboutLabel: 'About',
+    items: [{ title: 'Communication', description: 'Clear communication' }],
+  },
   contacts: [
     { id: 'github', label: 'GitHub', url: 'https://github.com/test' },
     { id: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com/in/test' },

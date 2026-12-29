@@ -1,5 +1,6 @@
 import type { NavItem } from '@/domain/entities/Nav';
+import type { Language } from '@/application/useCases/GetProfile';
 
 export interface NavRepository {
-  get(): NavItem[];
+  get(language: Language): NavItem[];
 }
