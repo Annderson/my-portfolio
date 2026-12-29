@@ -21,7 +21,7 @@ const StackItemComponent = ({
 
 export function TechStackMarquee() {
   return (
-    <S.Container>
+    <S.Container data-home-marquee>
       <S.Track>
         <S.ItemsGroup aria-hidden="true">
           <StackItemComponent keyArray='first' stacks={stacks} />

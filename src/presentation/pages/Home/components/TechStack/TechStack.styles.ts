@@ -19,7 +19,10 @@ export const Section = styled.section`
   display: flex;
   flex-direction: column;
   gap: 52px;
-  height: 100vh;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  height: auto;
   justify-content: center;
   padding: 0px 24px;
   padding-top: 80px;
@@ -27,17 +30,12 @@ export const Section = styled.section`
   max-width: 1000px;
 
   @media (max-width: 768px) {
-    margin-top: 24px;
+    margin-top: 0;
   }
 
   @media (max-width: 480px) {
-    margin-top: 48px;
-    margin-bottom: 80px;
-  }
-
-  @media (max-width: 390px) {
-    margin-top: 150px;
-    margin-bottom: 100px;
+    margin-top: 0;
+    margin-bottom: 0;
   }
 `;
 

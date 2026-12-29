@@ -16,5 +16,5 @@ describe('TechStack', () => {
     expect(screen.getByText('What I do')).toBeInTheDocument();
     expect(screen.getByText('My stack')).toBeInTheDocument();
     expect(screen.getByTitle('React - Advanced')).toBeInTheDocument();
-  }, 10_000);
+  });
 });

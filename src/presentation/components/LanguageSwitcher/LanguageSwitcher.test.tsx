@@ -17,4 +17,25 @@ describe('LanguageSwitcher', () => {
     expect(await screen.findByRole('button', { name: 'Idioma: Português' })).toBeInTheDocument();
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
+
+  it('closes the options when Escape is pressed', () => {
+    localStorage.setItem('portfolio:language', 'pt');
+    renderWithProviders(<LanguageSwitcher />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Idioma: Português' }));
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  });
+
+  it('closes the options when clicking outside', () => {
+    localStorage.setItem('portfolio:language', 'pt');
+    renderWithProviders(<><LanguageSwitcher /><button>Fora</button></>);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Idioma: Português' }));
+    fireEvent.mouseDown(screen.getByRole('button', { name: 'Fora' }));
+
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  });
 });

@@ -9,4 +9,9 @@ describe('TitleAbout', () => {
     renderWithProviders(<TitleAbout text="About me" />);
     expect(screen.getByText('About me')).toBeInTheDocument();
   });
+
+  it('keeps the title accessible as a heading', () => {
+    renderWithProviders(<TitleAbout text="Sobre mim" />);
+    expect(screen.getByRole('heading', { name: 'Sobre mim' })).toBeInTheDocument();
+  });
 });

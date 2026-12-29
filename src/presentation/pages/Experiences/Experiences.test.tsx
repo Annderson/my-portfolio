@@ -10,4 +10,11 @@ describe('Experiences', () => {
     expect(screen.getByRole('heading', { name: 'Experiences' })).toBeInTheDocument();
     expect(screen.getAllByRole('listitem').length).toBeGreaterThan(0);
   });
+
+  it('renders localized experience details in Portuguese', () => {
+    localStorage.setItem('portfolio:language', 'pt');
+    renderWithProviders(<Experiences />);
+    expect(screen.getByRole('heading', { name: 'Experiências' })).toBeInTheDocument();
+    expect(screen.getAllByText('São Paulo, Brasil').length).toBeGreaterThan(0);
+  });
 });

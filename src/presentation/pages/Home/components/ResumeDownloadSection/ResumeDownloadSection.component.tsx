@@ -15,7 +15,7 @@ export function ResumeDownloadSection(props: ResumeDownloadSectionProps) {
   } = useResumeDownload(props);
 
   return (
-    <S.Section aria-labelledby="resume-download-title">
+    <S.Content data-resume-card aria-labelledby="resume-download-title">
       <S.Title id="resume-download-title">{props.profile.resume.title}</S.Title>
       <S.Description>{props.profile.resume.description}</S.Description>
       <S.LayoutFieldset>
@@ -54,6 +54,6 @@ export function ResumeDownloadSection(props: ResumeDownloadSectionProps) {
       {hasError && (
         <S.ErrorMessage role="alert">{props.profile.resume.errorLabel}</S.ErrorMessage>
       )}
-    </S.Section>
+    </S.Content>
   );
 }

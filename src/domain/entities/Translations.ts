@@ -4,7 +4,18 @@ import type { EducationInformation, ResumeLabels, Stack } from './Profile';
 
 export interface Home {
   role: string;
+  presentation: {
+    welcome: string;
+    introduction: string;
+  };
   stack: Stack;
+  softSkills: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    aboutLabel: string;
+    items: { title: string; description: string }[];
+  };
 }
 
 export interface About {

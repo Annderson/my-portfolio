@@ -13,15 +13,17 @@ const IconComponentMap: Record<string, React.ReactNode> = {
   portfolio: <FaGlobe size={28} />,
 };
 
-export const PresentationSection = ({ profile }: PresentationSectionProps) => {
+export const PresentationSection = ({ profile, welcomeMessage, introduction }: PresentationSectionProps) => {
   return (
     <S.HomeContainer>
       <S.ContentWrapper>
         <S.TextContainer>
+          <S.WelcomeMessage>{welcomeMessage}</S.WelcomeMessage>
           <S.TextName>{profile.name}</S.TextName>
           <S.TextProfessional key={profile.role} $chars={profile.role.length}>
             {profile.role}
           </S.TextProfessional>
+          <S.Introduction>{introduction}</S.Introduction>
         </S.TextContainer>
 
         <S.LinkIconContainer>

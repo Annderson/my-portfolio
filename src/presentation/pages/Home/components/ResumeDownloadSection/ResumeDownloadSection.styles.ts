@@ -7,7 +7,7 @@ const enter = keyframes`
   to { opacity: 1; transform: translateY(0); }
 `;
 
-export const Section = styled.section`
+export const Content = styled.section`
   align-items: center;
   animation: ${enter} 700ms 120ms ease-out both;
   background: linear-gradient(135deg, #190028cc, #0a0a1acc);
@@ -15,18 +15,20 @@ export const Section = styled.section`
   border-left: 4px solid ${colors.yellow};
   border-radius: 24px;
   box-shadow: 0 16px 44px #00000033;
+  box-sizing: border-box;
   display: flex;
+  flex: none;
   flex-direction: column;
   gap: 18px;
-  margin: 72px 24px 24px;
   max-width: 760px;
+  min-width: 0;
   padding: 36px 28px;
   text-align: center;
-  width: calc(100% - 48px);
+  width: 100%;
 
   @media (max-width: 480px) {
-    margin-top: 48px;
-    padding: 28px 20px;
+    gap: 12px;
+    padding: 30px 18px 24px;
   }
 
   @media (prefers-reduced-motion: reduce) {

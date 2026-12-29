@@ -32,4 +32,9 @@ describe('Timeline', () => {
     expect(within(list).getByText('Improved delivery speed')).toBeInTheDocument();
     expect(within(list).getByText('TypeScript')).toBeInTheDocument();
   });
+
+  it('renders an empty timeline when there are no experiences', () => {
+    renderWithProviders(<Timeline impactLabel="Impacto:" items={[]} />);
+    expect(screen.queryByText('Frontend Engineer')).not.toBeInTheDocument();
+  });
 });

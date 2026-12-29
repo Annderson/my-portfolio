@@ -14,10 +14,20 @@ vi.mock('@react-three/drei', () => ({ Stars: () => null, useCursor: vi.fn() }));
 
 describe('Home', () => {
   it('renders the profile and technology sections', () => {
-    renderWithProviders(<Home />);
+    const { container } = renderWithProviders(<Home />);
     expect(screen.getByText('Anderson Lima')).toBeInTheDocument();
+    expect(screen.getByText('Hello, welcome!')).toBeInTheDocument();
+    expect(screen.getByText(/software developer with over 8 years/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Soft Skills' })).toBeInTheDocument();
+    expect(screen.getByText('Communication')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Learn more about me' })).toHaveAttribute('href', '/about');
     expect(screen.getByTitle('React - Advanced')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Download' })).toBeInTheDocument();
+    expect(screen.getByText(/PUC-Campinas/)).toBeInTheDocument();
+    expect(container.querySelectorAll('[data-home-section]')).toHaveLength(4);
+    expect(container.querySelectorAll('[data-home-marquee]')).toHaveLength(3);
+    expect(container.querySelectorAll('[data-education-card]')).toHaveLength(1);
+    expect(container.querySelectorAll('[data-resume-card]')).toHaveLength(1);
     const classicLayout = screen.getByRole('radio', { name: /Classic/ });
     fireEvent.click(classicLayout);
     expect(classicLayout).toBeChecked();

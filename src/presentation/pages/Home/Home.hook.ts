@@ -5,6 +5,7 @@ import { GetContact } from '@/application/useCases/GetContact';
 import { StaticExperiencesRepository } from '@/infrastructure/repositories/StaticExperiencesRepository';
 import { StaticContactRepository } from '@/infrastructure/repositories/StaticContactRepository';
 import { StaticProfileRepository } from '@/infrastructure/repositories/StaticProfileRepository';
+import { translations } from '@/infrastructure/i18n/translations';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 export function useHome() {
@@ -28,5 +29,12 @@ export function useHome() {
     return useCase.execute(language);
   }, [language]);
 
-  return { language, profile, localesExperiences, localesContact };
+  return {
+    language,
+    profile,
+    localesExperiences,
+    localesContact,
+    presentation: translations[language].home.presentation,
+    softSkills: translations[language].home.softSkills,
+  };
 }

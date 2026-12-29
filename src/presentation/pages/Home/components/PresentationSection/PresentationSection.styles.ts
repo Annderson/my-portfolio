@@ -37,7 +37,7 @@ export const ContentWrapper = styled.div`
   @media (max-width: 768px) {
     max-width: 100%;
     width: 100%;
-    height: 200px;
+    height: auto;
     justify-content: center;
     gap: 32px;
     text-align: center;
@@ -104,6 +104,26 @@ export const TextName = styled.h1`
 
   @media (max-width: 480px) {
     font-size: 26px;
+  }
+`;
+
+export const WelcomeMessage = styled.p`
+  color: ${colors.yellowFd};
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0;
+`;
+
+export const Introduction = styled.p`
+  color: ${colors.purpleC8};
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 520px;
+
+  @media (max-width: 768px) {
+    max-width: 600px;
   }
 `;
 

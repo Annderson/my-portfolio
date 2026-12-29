@@ -18,4 +18,12 @@ describe('Contact', () => {
     expect(screen.getByRole('link', { name: /GitHub: https:\/\/github\.com\/Annderson/i }))
       .toHaveAttribute('href', 'https://github.com/Annderson');
   });
+
+  it('renders the English heading and all configured contact channels', () => {
+    localStorage.setItem('portfolio:language', 'en');
+    renderWithProviders(<Contact />);
+    expect(screen.getByRole('heading', { name: 'Let\'s talk?' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link')).toHaveLength(4);
+    expect(screen.getByRole('link', { name: /Email: anderson\.rl\.tr@gmail\.com/i })).toHaveAttribute('href', 'mailto:anderson.rl.tr@gmail.com');
+  });
 });

@@ -20,4 +20,13 @@ describe('DefaultLayout', () => {
     expect(container.querySelector('[role="dialog"]')).toBeInTheDocument();
     expect(container.querySelector('[aria-label="Fechar menu"]')).toHaveAttribute('aria-expanded', 'true');
   });
+
+  it('closes the mobile navigation when Escape is pressed', () => {
+    const { container } = renderWithProviders(<DefaultLayout />);
+    fireEvent.click(container.querySelector<HTMLButtonElement>('[aria-label="Abrir menu"]')!);
+    expect(container.querySelector('[role="dialog"]')).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(container.querySelector('[role="dialog"]')).not.toBeInTheDocument();
+  });
 });

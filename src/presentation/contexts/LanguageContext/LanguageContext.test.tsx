@@ -18,4 +18,26 @@ describe('LanguageProvider', () => {
     expect(localStorage.getItem('portfolio:language')).toBe('pt');
     expect(document.documentElement.lang).toBe('pt');
   });
+
+  it('uses Portuguese for a Portuguese browser locale when no choice is saved', () => {
+    Object.defineProperty(navigator, 'language', { configurable: true, value: 'pt-BR' });
+    function Consumer() {
+      const { language } = useLanguage();
+      return <span>{language}</span>;
+    }
+
+    render(<LanguageProvider><Consumer /></LanguageProvider>);
+    expect(screen.getByText('pt')).toBeInTheDocument();
+  });
+
+  it('falls back to English for unsupported browser locales', () => {
+    Object.defineProperty(navigator, 'language', { configurable: true, value: 'fr-FR' });
+    function Consumer() {
+      const { language } = useLanguage();
+      return <span>{language}</span>;
+    }
+
+    render(<LanguageProvider><Consumer /></LanguageProvider>);
+    expect(screen.getByText('en')).toBeInTheDocument();
+  });
 });

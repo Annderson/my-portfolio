@@ -35,9 +35,19 @@ const profile: Profile = {
 
 describe('PresentationSection', () => {
   it('shows profile details and contact links', () => {
-    renderWithProviders(<PresentationSection profile={profile} />);
+    renderWithProviders(
+      <PresentationSection
+        profile={profile}
+        welcomeMessage="Hello, welcome!"
+        introduction="I build useful web and mobile products."
+      />,
+    );
     expect(screen.getByText('Test User')).toBeInTheDocument();
+    expect(screen.getByText('Hello, welcome!')).toBeInTheDocument();
     expect(screen.getByText('Frontend Developer')).toBeInTheDocument();
+    expect(screen.getByText('I build useful web and mobile products.')).toBeInTheDocument();
     expect(screen.getAllByRole('link')).toHaveLength(3);
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/test');
+    expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute('href', 'mailto:test@example.com');
   });
 });
