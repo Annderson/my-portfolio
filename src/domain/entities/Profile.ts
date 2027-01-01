@@ -42,6 +42,22 @@ export interface ProfileSoftSkills {
   items: SoftSkill[];
 }
 
+export interface ProfileLanguages {
+  title: string;
+  levelLabels: {
+    native: string;
+    fluent: string;
+    advanced: string;
+    intermediate: string;
+    basic: string;
+  };
+  items: {
+    code: 'pt' | 'en';
+    name: string;
+    level: keyof ProfileLanguages['levelLabels'];
+  }[];
+}
+
 export interface EducationInformation {
   title: string;
   university: string;
@@ -79,6 +95,7 @@ export interface Profile {
   role: string;
   presentation: ProfilePresentation;
   softSkills: ProfileSoftSkills;
+  languages: ProfileLanguages;
   contacts: Contact[];
   stack: Stack;
   resume: ResumeLabels;

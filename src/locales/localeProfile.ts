@@ -41,6 +41,20 @@ export const localeProfile = {
         { title: 'Senso de responsabilidade', description: 'Assumo compromissos e acompanho o trabalho até a entrega.' },
       ],
     },
+    languages: {
+      title: 'Idiomas',
+      levelLabels: {
+        native: 'Nativo',
+        fluent: 'Fluente',
+        advanced: 'Avançado',
+        intermediate: 'Intermediário',
+        basic: 'Básico',
+      },
+      items: [
+        { code: 'pt', name: 'Português', level: 'native' },
+        { code: 'en', name: 'Inglês', level: 'intermediate' },
+      ],
+    },
   },
   en: {
     role: 'Senior Full Stack Developer',
@@ -80,6 +94,20 @@ export const localeProfile = {
         { title: 'Analytical thinking', description: 'I investigate technical challenges and identify opportunities to optimize systems.' },
         { title: 'Adaptability', description: 'I adapt well to new contexts and different kinds of teams and people.' },
         { title: 'Ownership', description: 'I take responsibility and follow work through to delivery.' },
+      ],
+    },
+    languages: {
+      title: 'Languages',
+      levelLabels: {
+        native: 'Native',
+        fluent: 'Fluent',
+        advanced: 'Advanced',
+        intermediate: 'Intermediate',
+        basic: 'Basic',
+      },
+      items: [
+        { code: 'pt', name: 'Portuguese', level: 'native' },
+        { code: 'en', name: 'English', level: 'intermediate' },
       ],
     },
   },

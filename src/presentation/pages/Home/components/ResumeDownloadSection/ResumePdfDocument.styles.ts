@@ -283,6 +283,9 @@ export const stylesPdf = StyleSheet.create({
   educationSection: {
     marginTop: 8,
   },
+  languagesSection: {
+    marginTop: 8,
+  },
   educationUniversity: {
     color: '#190028',
     fontSize: 11,

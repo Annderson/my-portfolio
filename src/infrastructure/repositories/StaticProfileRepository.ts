@@ -14,6 +14,7 @@ export class StaticProfileRepository implements ProfileRepository {
       role: translation.profile.role,
       presentation: translation.profile.presentation,
       softSkills: translation.profile.softSkills,
+      languages: translation.profile.languages,
       contacts: [
         {
           id: 'github',

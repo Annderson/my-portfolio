@@ -22,6 +22,14 @@ const profile: Profile = {
     eyebrow: 'Beyond tech', title: 'Soft Skills', description: 'People skills', aboutLabel: 'About',
     items: [{ title: 'Communication', description: 'Clear communication' }],
   },
+  languages: {
+    title: 'Languages',
+    levelLabels: { native: 'Native', fluent: 'Fluent', advanced: 'Advanced', intermediate: 'Intermediate', basic: 'Basic' },
+    items: [
+      { code: 'pt', name: 'Portuguese', level: 'native' },
+      { code: 'en', name: 'English', level: 'intermediate' },
+    ],
+  },
   contacts: [
     { id: 'github', label: 'GitHub', url: 'https://github.com/test' },
     { id: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com/in/test' },

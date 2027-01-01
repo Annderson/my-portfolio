@@ -4,4 +4,5 @@ export * from './TechStackMarquee/TechStackMarquee.component'
 export * from './ResumeDownloadSection/ResumeDownloadSection.component';
 export * from './SoftSkillsSection/SoftSkillsSection.component';
 export * from './EducationSection/EducationSection.component';
-export * from './EducationResumeSection/EducationResumeSection.component';
+export * from './LanguagesSection/LanguagesSection.component';
+export * from './ProfileDetailsSection/ProfileDetailsSection.component';

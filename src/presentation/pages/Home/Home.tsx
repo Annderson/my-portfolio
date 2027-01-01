@@ -1,4 +1,4 @@
-import { EducationResumeSection, PresentationSection, SoftSkillsSection, TechStack, TechStackMarquee } from './components';
+import { PresentationSection, ProfileDetailsSection, ResumeDownloadSection, SoftSkillsSection, TechStack, TechStackMarquee } from './components';
 import { stacks } from './Home.helper';
 
 import * as S from './Home.styles';
@@ -27,7 +27,11 @@ const Home = () => {
       </HomeSection>
       <TechStackMarquee />
       <HomeSection>
-        <EducationResumeSection
+        <ProfileDetailsSection profile={profile} />
+      </HomeSection>
+      <TechStackMarquee />
+      <HomeSection>
+        <ResumeDownloadSection
           profile={profile}
           experiences={localesExperiences}
           contact={localesContact}

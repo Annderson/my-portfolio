@@ -13,6 +13,9 @@ export function ResumePdfDocument({
   technologies,
 }: ResumePdfDocumentProps) {
   const { resume: labels, education } = profile;
+  const resumeLanguages = language === 'pt'
+    ? profile.languages.items.filter((item) => item.code === 'en')
+    : profile.languages.items;
   const isClassic = layout === 'classic';
   const isATS = layout === 'ats';
   const isCombined = layout === 'combined';
@@ -287,6 +290,24 @@ export function ResumePdfDocument({
           <Text style={styles.educationDetail}>{education.faculty}</Text>
           <Text style={styles.educationDetail}>{education.degree}</Text>
           <Text style={styles.educationDetail}>{education.completion}</Text>
+        </View>
+        <View style={styles.languagesSection} wrap={false}>
+          <Text
+            style={
+              isClassic
+                ? [styles.sectionTitle, styles.classicSectionTitle]
+                : isATS
+                  ? [styles.sectionTitle, styles.atsSectionTitle]
+                  : styles.sectionTitle
+            }
+          >
+            {profile.languages.title}
+          </Text>
+          {resumeLanguages.map(({ code, name, level }) => (
+            <Text key={code} style={styles.educationDetail}>
+              {name} · {profile.languages.levelLabels[level]}
+            </Text>
+          ))}
         </View>
         <Text
           fixed

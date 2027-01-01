@@ -3,6 +3,7 @@ import type { NavId } from './Nav';
 import type {
   EducationInformation,
   ProfilePresentation,
+  ProfileLanguages,
   ProfileSoftSkills,
   ResumeLabels,
   Stack,
@@ -13,6 +14,7 @@ export interface ProfileTranslation {
   presentation: ProfilePresentation;
   stack: Stack;
   softSkills: ProfileSoftSkills;
+  languages: ProfileLanguages;
 }
 
 export interface About {

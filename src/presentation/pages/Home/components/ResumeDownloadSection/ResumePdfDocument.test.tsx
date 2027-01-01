@@ -20,6 +20,7 @@ const resumeData: ResumePdfDocumentProps = {
     role: 'Desenvolvedor Full Stack',
     presentation: translations.pt.profile.presentation,
     softSkills: translations.pt.profile.softSkills,
+    languages: translations.pt.profile.languages,
     contacts: [],
     stack: {
       whatWork: '', mayStack: '', technologiesAndTools: '',
@@ -97,6 +98,25 @@ describe('ResumePdfDocument', () => {
       expect(text).toContain('Reduced the time users spent on a common task.');
     },
   );
+
+  it('shows only English in a Portuguese résumé and both languages in an English résumé', () => {
+    const portugueseDocument = ResumePdfDocument({ ...resumeData, language: 'pt' });
+    const portugueseText = getDocumentText(portugueseDocument.props.children);
+    expect(portugueseText).toMatch(/Inglês\s*·\s*Intermediário/);
+    expect(portugueseText).not.toContain('Português');
+
+    const englishDocument = ResumePdfDocument({
+      ...resumeData,
+      language: 'en',
+      profile: {
+        ...resumeData.profile,
+        languages: translations.en.profile.languages,
+      },
+    });
+    const englishText = getDocumentText(englishDocument.props.children);
+    expect(englishText).toMatch(/Portuguese\s*·\s*Native/);
+    expect(englishText).toMatch(/English\s*·\s*Intermediate/);
+  });
 
   it('sets pagination constraints for the combined experience and education sections', () => {
     const document = ResumePdfDocument({ ...resumeData, layout: 'combined' });
