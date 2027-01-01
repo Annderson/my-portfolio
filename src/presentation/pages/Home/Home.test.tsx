@@ -17,7 +17,7 @@ describe('Home', () => {
     const { container } = renderWithProviders(<Home />);
     expect(screen.getByText('Anderson Lima')).toBeInTheDocument();
     expect(screen.getByText('Hello, welcome!')).toBeInTheDocument();
-    expect(screen.getByText(/software developer with over 8 years/i)).toBeInTheDocument();
+    expect(screen.getByText(/over 8 years of experience building scalable/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Soft Skills' })).toBeInTheDocument();
     expect(screen.getByText('Communication')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Learn more about me' })).toHaveAttribute('href', '/about');

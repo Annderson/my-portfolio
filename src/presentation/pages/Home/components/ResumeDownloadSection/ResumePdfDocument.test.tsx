@@ -21,7 +21,14 @@ const resumeData: ResumePdfDocumentProps = {
     presentation: translations.pt.profile.presentation,
     softSkills: translations.pt.profile.softSkills,
     contacts: [],
-    stack: { whatWork: '', mayStack: '', technologiesAndTools: '' },
+    stack: {
+      whatWork: '', mayStack: '', technologiesAndTools: '',
+      categories: {
+        frontend: '', backend: '', languages: '', testing: '', infrastructure: '',
+        stateManagement: '', tools: '',
+      },
+      experienceLevels: { high: '', medium: '', low: '' },
+    },
     resume: translations.pt.resume,
     education: translations.pt.education,
   },

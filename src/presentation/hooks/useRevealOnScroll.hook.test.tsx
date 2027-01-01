@@ -62,4 +62,15 @@ describe('useRevealOnScroll', () => {
     unmount();
     expect(disconnect).toHaveBeenCalledOnce();
   });
+
+  it('keeps content visible when IntersectionObserver is unavailable', () => {
+    vi.stubGlobal('IntersectionObserver', undefined);
+    function Harness() {
+      const { ref, isVisible } = useRevealOnScroll<HTMLDivElement>();
+      return <div ref={ref} data-visible={isVisible} />;
+    }
+
+    const { container } = render(<Harness />);
+    expect(container.firstElementChild).toHaveAttribute('data-visible', 'true');
+  });
 });

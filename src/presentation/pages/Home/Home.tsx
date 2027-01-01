@@ -3,29 +3,30 @@ import { stacks } from './Home.helper';
 
 import * as S from './Home.styles';
 import { useHome } from './Home.hook';
+import { HomeSection } from './HomeSection.component';
 
 const Home = () => {
   const { language, profile, localesExperiences, localesContact, presentation, softSkills } = useHome();
 
   return (
     <S.Root>
-      <S.PageSection data-home-section>
+      <HomeSection>
         <PresentationSection
           profile={profile}
           welcomeMessage={presentation.welcome}
           introduction={presentation.introduction}
         />
-      </S.PageSection>
+      </HomeSection>
       <TechStackMarquee />
-      <S.PageSection data-home-section>
+      <HomeSection>
         <SoftSkillsSection content={softSkills} />
-      </S.PageSection>
+      </HomeSection>
       <TechStackMarquee />
-      <S.PageSection data-home-section>
+      <HomeSection>
         <TechStack stack={profile.stack} />
-      </S.PageSection>
+      </HomeSection>
       <TechStackMarquee />
-      <S.PageSection data-home-section>
+      <HomeSection>
         <EducationResumeSection
           profile={profile}
           experiences={localesExperiences}
@@ -33,7 +34,7 @@ const Home = () => {
           language={language}
           technologies={stacks.map(({ name, level }) => ({ name, level }))}
         />
-      </S.PageSection>
+      </HomeSection>
     </S.Root>
   );
 };

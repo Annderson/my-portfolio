@@ -27,7 +27,14 @@ const profile: Profile = {
     { id: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com/in/test' },
     { id: 'email', label: 'Email', url: 'mailto:test@example.com' },
   ],
-  stack: { whatWork: 'What I do', mayStack: 'My stack', technologiesAndTools: 'Tools' },
+  stack: {
+    whatWork: 'What I do', mayStack: 'My stack', technologiesAndTools: 'Tools',
+    categories: {
+      frontend: 'Front-end', backend: 'Back-end', languages: 'Languages', testing: 'Testing',
+      infrastructure: 'Infrastructure', stateManagement: 'State', tools: 'Tools',
+    },
+    experienceLevels: { high: 'Advanced', medium: 'Intermediate', low: 'Basic' },
+  },
   resume: {
     title: 'Resume', description: '', downloadLabel: '', preparingLabel: '', errorLabel: '',
     experienceSection: '', contactSection: '', technologiesLabel: '', layoutLegend: '',

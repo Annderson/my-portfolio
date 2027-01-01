@@ -8,6 +8,20 @@ export interface Stack {
   whatWork: string;
   mayStack: string;
   technologiesAndTools: string;
+  categories: {
+    frontend: string;
+    backend: string;
+    languages: string;
+    testing: string;
+    infrastructure: string;
+    stateManagement: string;
+    tools: string;
+  };
+  experienceLevels: {
+    high: string;
+    medium: string;
+    low: string;
+  };
 }
 
 export interface ProfilePresentation {
