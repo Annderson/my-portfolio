@@ -34,9 +34,9 @@ export const localeProfile = {
       aboutLabel: 'Conheça mais sobre mim',
       items: [
         { title: 'Comunicação', description: 'Alinho expectativas e compartilho ideias com clareza.' },
-        { title: 'Pensamento lógico', description: 'Analiso problemas e estruturo soluções claras para desafios de desenvolvimento.' },
+        { title: 'Pensamento lógico', description: 'Organizo ideias, padrões e dados para tomar decisões eficientes.' },
         { title: 'Liderança', description: 'Apoio o desenvolvimento do time com orientação e troca.' },
-        { title: 'Resolução de problemas', description: 'Investigo causas e busco soluções práticas e sustentáveis.' },
+        { title: 'Pensamento analítico', description: 'Investigo desafios técnicos e identifico oportunidades para otimizar sistemas.' },
         { title: 'Adaptabilidade', description: 'Me adapto bem a novos contextos e diferentes tipos de equipes/pessoas.' },
         { title: 'Senso de responsabilidade', description: 'Assumo compromissos e acompanho o trabalho até a entrega.' },
       ],
@@ -75,9 +75,9 @@ export const localeProfile = {
       aboutLabel: 'Learn more about me',
       items: [
         { title: 'Communication', description: 'I align expectations and share ideas with clarity.' },
-        { title: 'Logical thinking', description: 'I break down problems and shape clear solutions to development challenges.' },
+        { title: 'Logical thinking', description: 'I organize ideas, patterns, and data to make efficient decisions.' },
         { title: 'Leadership', description: 'I support team growth through guidance and open exchange.' },
-        { title: 'Problem solving', description: 'I investigate root causes and find practical, lasting solutions.' },
+        { title: 'Analytical thinking', description: 'I investigate technical challenges and identify opportunities to optimize systems.' },
         { title: 'Adaptability', description: 'I adapt well to new contexts and different kinds of teams and people.' },
         { title: 'Ownership', description: 'I take responsibility and follow work through to delivery.' },
       ],

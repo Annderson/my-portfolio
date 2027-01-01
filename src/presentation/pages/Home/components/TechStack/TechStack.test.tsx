@@ -28,8 +28,8 @@ describe('TechStack', () => {
     expect(screen.getByTitle('React - Advanced')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Front-end' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Cloud and infrastructure' })).toBeInTheDocument();
-    expect(screen.getByTitle('redux-saga - Advanced')).toBeInTheDocument();
-    expect(screen.getByTitle('redux-persist - Advanced')).toBeInTheDocument();
+    expect(screen.getByTitle('Redux-Saga - Advanced')).toBeInTheDocument();
+    expect(screen.getByTitle('Redux-Persist - Advanced')).toBeInTheDocument();
     expect(screen.getByTitle('Cypress - Intermediate')).toBeInTheDocument();
     expect(screen.getAllByTitle(/ - (Advanced|Intermediate|Basic)$/)).toHaveLength(33);
   });
